@@ -1,0 +1,11 @@
+# Queue replay boundaries
+
+network_bounded.QueueStream.push accepts one registered tracker sample at a time. The 0/1/2 s budgets permit 0/4/9 steps at 6 frames per step, 29.97 fps. available_frame is the last input used; EOF flushes have less support. One second is provisional. No label-based evidence distinguishes the extra 35 snapshots at two seconds.
+
+Inputs: cached tracks.csv from junction_transfer.collect (frame detector, forward tracker, running class votes, compact IDs), not repaired input tables, joined riders or offline pieces. Registration uses each frame against the fixed calibration reference 9890 (primary start). Map, mask and painted band geometry are frozen external inputs; stream-derived lanes are excluded. Earlier negative excerpts use that precomputed site calibration, not a calibration learned from their prefix. No raw-detector rerun or proof of live camera timing.
+
+Mobility is observed station range through the cutoff, speed is trailing displacement, dwell requires a continuous slow window. No whole-piece votes, centred velocity, inferred links or body interpolation. Zero lag cannot revise emitted rows. Bounded modes are painted-band centre spans only. Offline uses future repairs, whole-piece votes and mobility, centred motion, retrospective dwell and potentially bracketed edges; compare centres only. Pipeline differences confound pure lookahead effects.
+
+lag_eval.py compares every emitted row before the deadline at three cuts per mode to both truncated input and a suffix with all tracks removed. Checks start at registered tracks. All passed. Timing covers in-memory queue processing, not decoding, detection, tracker, registration or video output. Offline batch timing starts with prebuilt positions and optical checks and includes section measurement, not an equivalent live benchmark.
+
+All modes cover four marked lane snapshots in one previously seen event. Seven negative checks passed for each bounded mode. Reference lengths are visual endpoints, not surveyed centre lengths. This is not a blind positive evaluation or proof of real-time performance. Original offline and legacy outputs remain available. Use a fresh video output path before repeating lag_eval.py.

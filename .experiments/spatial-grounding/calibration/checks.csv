@@ -1,0 +1,5 @@
+landmark,x,y,ref_x,ref_y
+west_median_end,450,474,345,511
+east_median_end,594,532,537,597
+west_curb_turn,474,434,383,459
+east_curb_turn,583,476,510,478

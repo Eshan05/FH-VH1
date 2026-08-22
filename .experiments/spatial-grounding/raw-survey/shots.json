@@ -1,0 +1,12 @@
+[
+["M",54,6,796,130,265,"Distant feeder  /  initial group thins out"],
+["M",102,4,796,130,265,"Same approach  /  gaps between arrivals"],
+["M",150,6,796,130,265,"Same approach  /  line forming at the median nose"],
+["M",222,6,796,130,265,"Waiting on the left  /  moving counterflow on the right"],
+["M",299,5,796,130,265,"Still backed up near the end"],
+["M",174,5,165,70,540,"Cross road  /  heavy flow and a stationary truck"],
+["I",132,5,0,315,700,"Lower-left carriageways  /  through traffic and curb parking"],
+["I",200,6,608,342,672,"Lower-right access  /  local manoeuvre"],
+["I",84,4,138,0,700,"Upper-left access  /  sparse traffic"],
+["I",298,6,526,0,750,"Upper-right approach  /  early buildup"]
+]

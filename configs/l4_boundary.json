@@ -1,0 +1,49 @@
+{
+  "level": "l4",
+  "scope": "Regression only, known boundary examples; not held out",
+  "source_sha256": "28be4e47b7d564d34afd649be36752883948ea9fb9e1a167a6856bb0ab06a47a",
+  "cases": [
+    {
+      "frame": 11964,
+      "arm": "UR in",
+      "track_id": 1998,
+      "expected": true
+    },
+    {
+      "frame": 11964,
+      "arm": "UR in",
+      "track_id": 2015,
+      "expected": true
+    },
+    {
+      "frame": 11964,
+      "arm": "UR in",
+      "track_id": 2028,
+      "expected": true
+    },
+    {
+      "frame": 11964,
+      "arm": "UR in",
+      "track_id": 2060,
+      "expected": true
+    },
+    {
+      "frame": 11964,
+      "arm": "UR in",
+      "track_id": 2056,
+      "expected": true
+    },
+    {
+      "frame": 11964,
+      "arm": "UR in",
+      "track_id": 2100,
+      "expected": true
+    },
+    {
+      "frame": 11964,
+      "arm": "UR in",
+      "track_id": 2121,
+      "expected": false
+    }
+  ]
+}

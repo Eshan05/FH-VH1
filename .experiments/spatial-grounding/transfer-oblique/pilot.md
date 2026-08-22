@@ -1,0 +1,9 @@
+# Two independent pilots, not production changes
+
+From FH-VH1, benchmark Python 3.12: road_cache.py uses the existing registrations at stride six; raw_panel.py produces grids for extra.json (raw body picks before pilot predictions). zoom.py writes exclusive zoom.jsonl. Run occupancy.py separately without options, with --persistent and with --robust. Run pilot.py and pilot.py --robust for the two exclusive video outputs and pilot.csv. No detector outputs enter occupancy.
+
+M: one geometry-selected crop per sample for 252 samples around 12 instants. Far projected strip targeted at 48 px; actual crop 293-294 px resized to 1280. This tests a single high magnification, not a multi-tile fusion system. Original 27/74 native vs 11/74 zoom; extra 14/36 vs 3/36. I extra native 24/25. Incomplete centre marks, not identity or precision labels. No zoom on I. 
+
+Registered approach warped to 64x320 (I straight approximation from paint endpoints); 16 bins. First 60 samples median background, excluded from scoring. Changed by >24 and stable within 14 intensity over two sample intervals, average ten samples, at least three consecutive bins above 18%. Persistent additionally requires nine of ten changes with same sign. Robust instead raises change threshold to at least three times pixel median absolute deviation during warmup. No future samples after warmup. Assumes passing traffic during initialization.
+
+M negatives flagged 177/185, 113/185, 0/185 respectively. All flag 734/734 sustained. I negatives 0/29 all; sustained 445,333,445 of 447. Robust first hits 154.35 and 306.11 s inside onset brackets. Robust M at 12% has 115 false samples, at 24% none; I at 24% drops to 396 sustained. Exploratory variants after seeing errors; two correlated events, no independent validation. No claims of accurate tail length, membership, clearance or robustness to starting in congestion. Orange is longest qualifying strip, not measured vehicle boundaries.

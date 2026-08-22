@@ -54,11 +54,9 @@ runs/
 !/.experiments/spatial-grounding/class-flow/traffic.geojson
 !/.experiments/spatial-grounding/class-flow/reference.json
 !/.experiments/spatial-grounding/approach-flow/cap.csv
-!/.experiments/spatial-grounding/approach-flow/positions.csv
 !/.experiments/spatial-grounding/approach-flow/surface-probes.csv
 !/.experiments/spatial-grounding/approach-flow/modes.csv
 !/.experiments/spatial-grounding/transfer-oblique/*.json
-!/.experiments/spatial-grounding/transfer-oblique/junction_full.jsonl
 !/.experiments/spatial-grounding/transfer-oblique/integrated/band_metrics.csv
 !/.experiments/spatial-grounding/transfer-oblique/integrated/*.geojson
 !/.experiments/spatial-grounding/raw-survey/inventory.csv

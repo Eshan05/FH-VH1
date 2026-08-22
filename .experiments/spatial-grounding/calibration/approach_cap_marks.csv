@@ -1,0 +1,47 @@
+source_frame,x,y,mark,object
+9914,1397,158,median,light rider
+9914,1443,152,median,red rider
+9914,1455,175,median,dark three-wheeler
+9914,1469,107,outer,dark rider
+9914,1481,128,outer,white car
+9914,1406,143,?,covered rider
+9986,1399,181,median,dark three-wheeler
+9986,1463,139,?,light rider
+9986,1448,156,median,light rider
+9986,1465,175,median,dark three-wheeler
+9986,1495,147,?,red rider
+10058,1382,113,outer,three-wheeler
+10058,1381,148,?,white car
+10058,1414,181,median,dark three-wheeler
+10058,1500,128,outer,rider
+10130,1448,101,outer,three-wheeler
+10130,1455,141,?,white car
+10130,1426,181,median,dark three-wheeler
+10130,1477,175,median,dark three-wheeler
+10202,1444,99,outer,white car
+10202,1415,142,?,white car behind sign
+10202,1430,182,median,dark three-wheeler
+10202,1477,175,median,dark three-wheeler
+10274,1458,138,?,white car
+10274,1429,182,median,dark three-wheeler
+10274,1500,174,median,dark three-wheeler
+10346,1408,153,median,canvas roof
+10346,1477,99,outer,white car
+10346,1471,179,median,dark three-wheeler
+10346,1399,124,outer,red rider
+10418,1381,112,outer,white car
+10418,1452,151,median,canvas roof
+10418,1500,113,outer,red rider
+10490,1395,170,median,white car
+10490,1488,149,?,canvas roof
+10490,1489,98,outer,white car
+10562,1455,112,outer,white car
+10562,1444,164,median,white car
+10562,1467,72,beyond,rider
+10634,1401,151,median,blue truck
+10634,1500,157,median,white car
+10634,1462,74,beyond,rider
+10706,1446,145,?,blue truck
+10706,1461,72,beyond,rider
+10778,1410,167,median,white car
+10778,1458,67,beyond,rider

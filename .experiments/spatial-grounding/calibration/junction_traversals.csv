@@ -1,0 +1,77 @@
+clip,track_id,from_arm,to_arm,appearance
+110,84,SE,NW,white car beside yellow light
+110,101,A,SE,long white vehicle
+110,10035,SE,NW,white scooter along outside
+110,10042,SE,NW,second rider alongside white car
+110,10067,A,SE,dark rider by covers
+245,8,A,NW,red car
+245,143,SE,NW,silver vehicle
+245,183,A,SE,white car
+245,223,A,SE,small dark taxi
+245,10005,NW,SE,dark rider above white car
+245,10020,SE,NW,white shirt near red rider
+245,10029,SE,NW,dark blue rider
+245,10032,A,NW,rider under red car
+245,10044,SE,NW,red shirt
+245,10111,A,SE,rider behind taxi
+220,41,NW,A,dark pickup
+220,103,NW,SE,white car
+220,115,NW,A,white car
+220,135,NW,A,long white vehicle
+220,139,A,SE,white vehicle with dark roof
+220,141,SE,A,white SUV in slow turn
+220,221,A,SE,white vehicle near covers
+220,10006,NW,SE,pink rider
+220,10014,NW,SE,blue behind pink
+220,10016,NW,NW,dark rider turning around median
+220,10017,NW,NW,yellow rider turning around median
+220,10018,NW,SE,rider paired with blue
+220,10023,SE,A,light top passing near white SUV
+220,10033,NW,SE,dark rider near pink
+220,10034,NW,SE,orange rider
+220,10046,NW,SE,rider beside pink
+220,10051,SE,A,white shirt turns alongside SUV
+220,10058,NW,SE,white shirt above pink
+220,10062,NW,SE,blue rider next to white car
+220,10079,NW,SE,dark rider behind orange
+220,10080,SE,NW,dark rider with pink
+220,10083,SE,NW,white rider behind
+220,10085,NW,A,dark rider following pickup
+220,10086,SE,NW,yellow rider
+220,10099,SE,NW,dark rider near taxi
+0,62,NW,SE,grey car with dark glass
+0,70,A,NW,white hatch in pair of white vehicles
+0,92,SE,NW,black rickshaw near rider
+0,154,NW,SE,white car as blue car turns
+0,176,NW,SE,white vehicle with roof glass
+0,221,NW,SE,dark car next to white vehicle
+0,241,NW,SE,pale car behind rickshaw
+0,10005,A,NW,dark rider beside turning blue car
+0,10040,A,NW,burgundy rider behind white car
+0,10065,NW,SE,white rider above blue car
+0,10094,NW,A,white scooter near rickshaw
+0,10101,A,NW,rider with red rear beside pale green rider
+0,10109,NW,SE,dark rider passing beside white car
+0,10119,NW,SE,lower of parallel rider pair
+0,10121,NW,SE,upper of parallel rider pair
+0,10145,NW,SE,light rider near white car
+0,10152,NW,SE,dark rider beside pale scooter
+0,10168,NW,A,green rider near drain
+68,2,NW,SE,red car
+68,8,SE,NW,white car beside blue car
+68,27,NW,NW,white vehicle turning around median
+68,35,SE,A,white vehicle with dark roof
+68,37,SE,NW,blue vehicle following white car
+68,64,SE,NW,silver car
+68,129,SE,NW,white sedan beside orange rider
+68,152,NW,SE,grey car
+68,178,A,SE,white car beside rickshaw
+68,185,A,NW,white car with dark roof behind rider
+68,10001,NW,SE,red rider
+68,10013,SE,A,white scooter in front of rickshaw
+68,10019,A,NW,dark scooter near white car
+68,10020,SE,NW,orange rider initially beside second rider
+68,10042,A,NW,rider passing white turning vehicle
+68,10047,SE,NW,dark scooter near outside
+68,10067,SE,NW,dark scooter behind first
+68,10107,A,SE,red rear near drain

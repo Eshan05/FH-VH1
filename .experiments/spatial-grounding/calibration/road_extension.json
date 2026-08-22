@@ -1,0 +1,16 @@
+{
+  "attribution": "OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+  "purpose": "Complete the divided road up to the merge, not the exit ramp. Coordinates in latitude, longitude order.",
+  "ways": [
+    {
+      "source": "https://www.openstreetmap.org/way/944756615/history/5",
+      "node_ids": ["13767096929","8088182898","8746558972"],
+      "points": [[18.5694586,73.7652881],[18.5691514,73.7659608],[18.5690656,73.7661124]]
+    },
+    {
+      "source": "https://www.openstreetmap.org/way/52875949/history/14",
+      "node_ids": ["670281055","762051129"],
+      "points": [[18.5689557,73.7661526],[18.5693443,73.7653307]]
+    }
+  ]
+}

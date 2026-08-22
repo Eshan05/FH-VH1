@@ -1,0 +1,28 @@
+track_id,frame,x,y,observation
+10005,9953,1357,280,dark rider below light rider
+10005,10007,1196,266,dark rider
+10005,10049,1045,253,dark rider near pole shadow
+10023,10019,1078,255,light rider above red car
+10023,10061,871,271,light rider
+10023,10121,560,291,light rider
+10,10061,1362,278,white car
+10,10103,1216,268,white car
+10,10151,1020,254,white car at pole
+10002,10127,1013,282,blue rider
+10002,10181,768,271,blue rider
+10002,10223,556,265,blue rider
+88,10217,676,144,white vehicle behind bus
+88,10247,734,155,white vehicle
+88,10277,811,170,white vehicle partly obscured by bus
+10006,10235,1158,276,rider below white car
+10006,10277,923,271,rider with red
+10006,10319,696,261,rider with red
+100,10379,1460,274,red car
+100,10451,1240,265,red car at pole
+100,10505,1053,256,red car
+10165,10541,623,162,turquoise rider by blue car
+10165,10601,691,155,turquoise rider
+10165,10649,745,144,turquoise rider
+169,10637,1403,151,blue vehicle partly obscured by sign
+169,10703,1444,145,blue vehicle on split
+169,10757,1498,136,blue vehicle still straddling split

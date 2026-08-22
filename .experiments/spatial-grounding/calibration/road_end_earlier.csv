@@ -1,0 +1,13 @@
+source_frame,tail_id,head_id,rear_x,front_x,note
+3632,1,1,185,292,at road edge - negative and positive ends in lane direction
+3632,41,41,191,298,clear
+3632,63,63,190,301,clear
+3632,76,76,190,294,clear
+3632,120,120,189,,front cropped by frame
+3632,128,128,193,305,clear
+3632,129,129,215,283,three wheeler
+3746,37,37,184,300,post across windscreen
+3860,54,54,210,275,three wheeler
+3860,132,132,187,300,clear
+3860,162,162,202,288,cargo
+3860,174,174,198,282,clear

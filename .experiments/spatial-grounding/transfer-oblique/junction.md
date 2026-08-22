@@ -1,0 +1,10 @@
+# Intersection: eight directional corridors
+
+Run from FH-VH1 with benchmark Python: junction_cache.py, junction_tracks.py (exclusive output already present), junction_eval.py strips, junction_eval.py, arrival.py, junction_movie.py (exclusive). all_flow.py and flowmap.py audit directional support. Geometry is manually surveyed in arms.py and adjusted using trajectories from this same recording. No changes to pipeline. 1,996 samples every six frames starting at zero. Registration to frame 9890, median held-out residual 0.67 px, worst per-frame median 2.05 px at 1280. Reduced whole-frame EDNet + FastTrack, not equivalent to native tile. First ten samples excluded.
+
+Raw rule: previous half-strip texture or three grouped slow large bodies. Stricter independent alternative: two currently observed slow large bodies with nearby longitudinal and lateral positions and prior forward travel. No evidence inferred behind trees or outside strips. Raw flags / pair flags out of 1986:
+UR in 1258/440; UR out 0/0; LL in 1787/0; LL out 0/0; UL in 1986/0; UL out 0/0; LR in 1986/0; LR out 1334/0. Static scenery and parking contaminate texture. No simultaneous pairs across arms. The strict method misses vehicles already stopped at first sight, two-wheelers and brief holds.
+
+UR in first pair frames 9150–9162 then 9354–11970; 437/447 sustained samples, no pair before formation. Full-frame raw 438/447 and 807/1459 early false flags. Compare ../raw-survey/inventory.csv. LR in last 19 seconds uncertain; no independent evidence to classify it as clear. UL in only 7 long forward vs 7 reverse tracks, UL out 7 vs 3, LR out 85 vs 15. Side directions unreliable. Same-ID inbound to outbound crossings include LL to UR (24), UR to LL (10), UR to LR (12), LL to LR (3), LL to UL (3). These are matched fragments, not traffic counts. No independent turning-pocket queue labels. No all-road accuracy claim.
+
+Video: cyan trails, yellow observed pair members. In/out relative to centre; labels refer to screen corners. Short file 10 excerpts at source cadence; full 5x after warmup.

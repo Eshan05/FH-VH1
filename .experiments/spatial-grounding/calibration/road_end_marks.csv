@@ -1,0 +1,11 @@
+source_frame,tail_id,head_id,rear_x,front_x,note
+9962,25,20,167,294,clear
+10022,67,12,169,293,clear
+10076,131,88,152,309,pickup nearly touches red car in projection
+10556,88,169,174,298,clear
+10562,234,208,176,294,clear
+10616,253,208,165,296,clear
+10628,256,208,167,295,clear
+10640,256,234,167,303,clear
+10748,131,82,171,,bus nose hidden by overhead sign
+10766,167,82,183,,bus nose hidden by overhead sign

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radha Chowk | Traffic replay</title>
+<!-- @@LICENSE@@ -->
+<style>
+:root{color-scheme:dark;--bg:#101313;--scene:#141819;--line:#303634;--quiet:#a3afaf;--light:#f2f5f2;--green:#77e1b4;--blue:#74bfff;--gold:#ffcc5b}
+*{box-sizing:border-box;letter-spacing:0}body{margin:0;background:var(--bg);color:var(--light);font:14px/1.4 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;min-width:0}button,select{background:transparent;border:1px solid transparent;cursor:pointer;border-radius:5px;min-height:36px;padding:0 9px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}button:hover,select:hover{background:#28302f}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+button:disabled{opacity:.36;cursor:default}select{max-width:100%;background:#1b2020;border-color:var(--line);text-overflow:ellipsis}button svg,.logo svg{width:18px;height:18px;flex:none}
+[hidden]{display:none!important}h1,h2,p{margin:0}h1{font-size:19px;line-height:1.25}h2{font-size:17px;font-weight:600}small,.dim{font-size:13px;color:var(--quiet)}
+header,.row,.switch,.transport,.titleRow,.numbers,.capsule,.keys,.pair{display:flex;align-items:center}header,.titleRow,.numbers,.pair{justify-content:space-between}
+header,.transport,.keys,footer{padding-inline:24px}header{min-height:74px;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line)}.row,.capsule{gap:10px}.logo{color:var(--green);display:flex}.logo svg{width:29px;height:29px}
+nav{display:flex;gap:8px}nav button{color:var(--quiet);font-weight:500;min-height:38px}button[aria-pressed=true]{background:#243e35;color:var(--green)}
+.status{color:var(--quiet);display:flex;gap:7px;align-items:center}.status strong{font-size:18px;color:var(--green)}
+#stage{position:relative;background:var(--scene);aspect-ratio:1920/650;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}canvas.dragging{cursor:grabbing}
+.tools{position:absolute;right:12px;top:12px;display:flex;border-radius:6px;padding:2px;background:#101313e8;gap:2px}.tools button{padding:0;width:33px;min-height:33px}.tools i{border-left:1px solid var(--line);margin:5px 2px}
+.keys{justify-content:space-between;gap:10px;color:var(--quiet);font-size:12px;border-bottom:1px solid var(--line);min-height:31px;background:var(--scene)}#key{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:4px}.keys span{display:inline-flex;gap:7px;align-items:center}.key{height:3px;width:16px;display:inline-block}
+.transport{border-bottom:1px solid var(--line);gap:10px;padding-block:10px}.transport button{padding:0;width:36px;flex:none}
+#play{background:var(--green);color:#112820}.time{font-size:13px;color:var(--quiet);white-space:nowrap}#clock{color:var(--light);font-weight:600}input[type=range]{flex:1;accent-color:var(--green);min-width:25px;cursor:pointer}
+#speed{min-height:30px;padding:0 2px;font-size:13px}main{display:grid;grid-template-columns:minmax(354px, .9fr) 1.65fr}
+section{min-width:0;padding:20px 24px}.inspector{border-right:1px solid var(--line)}.titleRow{min-height:33px;margin-bottom:10px;gap:10px}
+.switch{gap:3px}.switch button{min-height:30px;font-size:13px;padding:0 8px}
+.controls{display:flex;align-items:center;gap:5px;margin:10px 0}.controls select{flex:1;width:100%}.controls button{padding:0;width:35px;flex:none}
+#lookup{margin-block:6px 10px}#track{flex:1;background:#1b2020;border:1px solid var(--line);border-radius:5px;padding:0 10px;height:36px}#track::placeholder{color:var(--quiet)}#lookup button{border-color:var(--line)}#find{color:var(--green)}
+.numbers{padding-block:12px;gap:10px;flex-wrap:wrap}.numbers span{font-size:23px;display:block;font-weight:600;line-height:1.25}strong{font-weight:600}
+.pair{border-top:1px solid var(--line);padding:9px 0;gap:12px;font-size:13px}.pair span{color:var(--quiet)}.pair strong{text-align:right}.accent{color:var(--green)}.gold{color:var(--gold)}.hint{font-size:12px;color:var(--quiet);padding:7px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:right;font-variant-numeric:tabular-nums;font-weight:400;white-space:nowrap;padding:6px 5px;border-bottom:1px solid #262c2b}
+td:first-child,th:first-child{text-align:left;padding-left:0}th{color:var(--quiet);font-size:12px;font-weight:500}td small{font-size:12px}td:last-child{padding-right:0}td span{color:var(--green)}
+td a{color:inherit}tr.sep td{border-top:1px solid #444947}tr.focus td{color:#9ce3cd}tr:last-child td{border-bottom:none}#flowList{display:grid;gap:2px}
+#flowList button{gap:10px;width:100%;min-height:36px;justify-content:flex-start;font-size:13px}
+.routeName{min-width:120px;display:flex;align-items:center;justify-content:space-between;gap:5px}.routeName svg{width:13px}
+.bar{display:flex;flex:1;height:5px;background:#303533}.bar i{height:100%}#flowList b{min-width:21px;text-align:right}
+.jump{color:var(--green);padding-inline:0 6px}.jump:hover{background:transparent;text-decoration:underline}.jump svg{width:15px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:15px;font-size:12px;color:var(--quiet)}
+footer a{color:inherit}.chip{border:1px solid var(--line);color:var(--quiet);font-size:12px;min-height:29px;white-space:nowrap}
+@media(max-width:920px){header,.transport,.keys,footer{padding-inline:14px}section{padding:16px 14px}header{padding-block:10px}nav{gap:1px}nav button{padding:0 6px;font-size:13px}.status{display:none}main{grid-template-columns:1fr}.inspector{border-right:0;border-bottom:1px solid var(--line)}#stage{aspect-ratio:2.1}.tools{top:6px;right:6px}#frame{display:none}.keys{padding-block:5px}}
+@media(max-width:610px){header{gap:8px}.status{display:flex;font-size:12px;margin-left:auto}.brand small{font-size:12px}h1{font-size:17px}nav{order:3;width:100%;justify-content:space-between}nav button{min-height:34px}nav svg{display:none}
+#stage{aspect-ratio:1.48}.tools button{width:29px;min-height:29px}.tools svg{width:16px;height:16px}.transport{padding:8px;gap:3px}.transport button{width:30px}.time{font-size:12px}#endTime{display:none}#speed{width:51px;padding:0;font-size:12px}
+.keys{font-size:11px}#key{column-gap:10px}.key{width:12px}td,th{padding:6px 2px;font-size:12px}td small{display:block;font-size:11px}table .wide{display:none}h2{font-size:16px}.titleRow{flex-wrap:wrap;margin-bottom:6px}.numbers span{font-size:20px}}
+@media(max-width:370px){.status{display:none}nav button{padding-inline:4px;font-size:12px}.keys{font-size:10px}section{padding:13px 9px}td,th{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+<div class="row brand"><span class="logo">@@route@@</span><div><h1>Radha Chowk</h1><small>Baner Road · Pune</small></div></div>
+<nav id="modes" aria-label="Traffic layer">
+<button data-mode="live">@@activity@@ Live tracks</button>
+<button data-mode="journeys">@@waypoints@@ Journeys</button>
+<button data-mode="flows">@@git-fork@@ Desire lines</button>
+<button data-mode="queues">@@align-end-horizontal@@ Queues</button></nav>
+<div class="status"><strong id="on">0</strong> on network</div>
+</header>
+<div id="stage">
+<video id="road" playsinline muted hidden preload="auto" src="data:video/mp4;base64,@@MOVIE@@"></video>
+<canvas id="scene" tabindex="0" aria-label="Road replay. Vehicle positions, observed paths, flow and slow groups"></canvas>
+<div class="tools">
+<button id="photo" title="Camera image" aria-label="Camera image">@@video@@</button><button id="map" title="Road geometry" aria-label="Road geometry">@@map@@</button>
+<i></i><button id="smaller" title="Zoom out" aria-label="Zoom out">@@minus@@</button><button id="bigger" title="Zoom in" aria-label="Zoom in">@@plus@@</button>
+<button id="fit" title="Fit whole road" aria-label="Fit whole road">@@maximize@@</button>
+</div></div>
+<div class="keys"><div id="key"></div><span id="frame"></span></div>
+<div class="transport">
+<button id="prev" title="Earlier sample" aria-label="Earlier sample">@@step-back@@</button>
+<button id="play" title="Play" aria-label="Play"><span id="go">@@play@@</span><span id="stop" hidden>@@pause@@</span></button>
+<button id="next" title="Next sample" aria-label="Next sample">@@step-forward@@</button>
+<input id="seek" aria-label="Source time" type="range" min="0" step="1" value="0">
+<div class="time"><span id="clock">00:00.0</span><span id="endTime"></span></div>
+<select id="speed" title="Playback speed" aria-label="Playback speed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select>
+</div>
+<main>
+<section class="inspector">
+<div id="livePanel">
+<div class="titleRow"><h2>Road activity</h2><div class="switch"><button id="network">Network</button><button id="all">All tracks</button></div></div>
+<form class="controls" id="lookup">
+<input id="track" type="text" inputmode="numeric" list="ids" autocomplete="off" placeholder="Track ID" aria-label="Track ID">
+<datalist id="ids"></datalist>
+<button id="find" type="submit" title="Find track" aria-label="Find track">@@search@@</button>
+<button id="clear" type="button" title="Clear selection" aria-label="Clear selection" hidden>@@x@@</button>
+</form>
+<div id="clipParts" class="controls" hidden>
+<select id="part" aria-label="Continuous track part"></select>
+<button id="replayPart" title="Replay track part" aria-label="Replay track part">@@rotate-ccw@@</button>
+</div>
+<div id="liveData"></div>
+<button class="jump" id="toJourney" hidden>Inspect journey @@arrow-right@@</button>
+</div>
+<div id="journeysPanel" hidden>
+<div class="titleRow"><h2>Individual journeys</h2><span class="dim" id="counter"></span></div>
+<div class="controls"><select id="route" aria-label="Movement"></select></div>
+<div class="controls">
+<button id="previous" title="Previous vehicle" aria-label="Previous vehicle">@@chevron-left@@</button><select id="car" aria-label="Vehicle"></select><button id="following" title="Next vehicle" aria-label="Next vehicle">@@chevron-right@@</button>
+</div>
+<div id="vehicleData"></div>
+<button class="jump" id="restart">@@rotate-ccw@@ Replay journey</button>
+</div>
+<div id="flowsPanel" hidden>
+<div class="titleRow"><h2>Full-clip crossings</h2><span class="dim" id="volume"></span></div>
+<div id="flowList"></div>
+<button class="jump" id="inspect">Inspect journeys @@arrow-right@@</button>
+</div>
+<div id="queuesPanel" hidden>
+<div class="titleRow"><h2>Slow groups</h2><div class="switch"><button id="mixed">Mixed</button><button id="large">Cars and larger</button></div></div>
+<label>Queue evidence <select id="queueMode">
+<option value="bounded-0">Causal</option><option value="bounded-1" selected>1 s budget</option>
+<option value="bounded-2">2 s budget</option><option value="queues">Retrospective</option>
+</select></label>
+<p class="hint">Registered footage. Side streets and junction interior are unmeasured. Road halves are not lanes.</p>
+<div id="queueData"></div>
+<button class="jump" id="peak">@@scan-line@@ Longest visible group</button>
+</div>
+</section>
+<section>
+<div class="titleRow"><h2>Road sections</h2><span class="dim">Median speed · km/h</span></div>
+<table><thead><tr><th>Approach</th><th>Band</th><th>Users</th><th>Speed</th><th class="wide">Slow</th><th>Queued</th><th>Span</th></tr></thead>
+<tbody id="bands"></tbody></table>
+<p class="hint" id="supportLabel"></p>
+</section></main>
+<footer><span>FH-VH1 · L4 &nbsp; / &nbsp; Intersection · Model metres</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Map fit © OpenStreetMap contributors</a></footer>
+<template id="arrow">@@arrow-right@@</template>
+<script type="application/json" id="facts">@@JSON@@</script>
+<script type="module">
+@@SCRIPT@@
+</script>
+</body></html>

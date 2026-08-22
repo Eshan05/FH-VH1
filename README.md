@@ -6,6 +6,43 @@ aerial-trained EDNet detections, scene masks, tiled inference, FastTrack, class
 voting, and trajectory export. L2 extends those IDs with track-level colour and
 telemetry-grounded speed and acceleration in real units.
 
+## Shared Intersection tracking (L3/L4)
+
+**[Unified map and camera replay](docs/network_replay.md)** is the review entry
+point. Inspect a qualifying movement on the road map and in the footage at
+the same sample, then compare it with the traffic, section and queue metrics.
+The standalone L3 and L4 exports remain available for experiments.
+
+Use one 4K detection pass and one ID set for both levels. The offline
+linker recovers supported rider and light-vehicle paths from the original
+proposals, including auto-rickshaws that alternate between detector classes.
+L2 computes kinematics once; L3 reads valid speeds and L4 also keeps
+observations without speeds.
+For example, with the local TensorRT engine and full DJI telemetry:
+
+```powershell
+rtk proxy python -m video_intelligence.pipeline --video artifacts/originals/Intersection_Merged.MP4 --start-frame 10800 --samples 36 --telemetry artifacts/l3/verified/intersection.srt --output-dir artifacts/shared-demo
+```
+
+Reuse `--capture artifacts/shared-demo/capture.npz` instead of the video and
+window arguments to rerun without inference. The defaults are `--tracking
+reconciled --vehicle-labels compact --movement-method endpoint --queue-method
+continuity`. Each can be changed independently. Ambiguous car/rickshaw tracks
+display as cars without rewriting the raw labels. Compare with `--tracking
+linked --vehicle-labels tracker` for the prior behavior. The original 720p map replay
+below remains a historical baseline, not another detector for the shared run.
+
+[L3/L4 commands, interchangeable methods and original experiment harnesses](docs/level_methods.md)
+
+[Inspect a movement, replay a crossing or reproduce the labelled checks](docs/movement_replay.md)
+
+[Rickshaw tracking and classification study](.experiments/spatial-grounding/accuracy/rickshaw.md)
+
+See the [integrated map and evaluation](.experiments/spatial-grounding/transfer-oblique/integrated/README.md).
+See [inference benchmarks](.experiments/pybench/README.md) for the tile and TensorRT runners.
+Project experiments live under `.experiments/`; local footage, detector installs,
+environments and rendered videos are intentionally excluded from Git.
+
 ## Setup
 
 ```powershell
@@ -50,6 +87,27 @@ uv run python -m scripts.analyze_tracks artifacts/l1/current/tracks.csv
 
 YOLO26m remains available as the generic control by omitting `--backend ednet`
 and using `--model yolo26m.pt`.
+
+### Optional EDNet-M TensorRT backend
+
+Use a trusted, locally built FP32 engine for this GPU and TensorRT version.
+The tested export uses static RGB input `images` (1, 3, 1280, 1280), normalized
+to [0, 1], and end-to-end `output0` (1, 300, 6) in EDNet class order. This
+backend takes full square tiles only. The engine and SDK are not bundled.
+
+```powershell
+uv run --locked --with tensorrt-cu12==11.5.0.63 python main.py artifacts/originals/Intersection_Merged.MP4 `
+  --backend ednet-trt --device 0 `
+  --model .experiments/ednet-tensorrt-cpp/models/ednet-medium-1280-fp32.engine `
+  --start 120 --duration 10 --stride 6 --mode tiled --tile-size 1280 --image-size 1280 `
+  --confidence 0.15 --track-high-confidence 0.35 --tracker fasttrack `
+  --output-dir artifacts/l1/trt
+```
+
+For a PyTorch comparison use the same video and options, replacing the backend
+with `ednet`, model with `.experiments/EDNet/pretrained/medium.pt`, and output
+directory with a separate path. TensorRT failures stop the run rather than
+silently switching runtimes. Both paths share ROI filtering, merging and tracking.
 
 ### Geo-trax vehicle branch
 

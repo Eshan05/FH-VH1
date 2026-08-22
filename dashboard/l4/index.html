@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intersection Pulse</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="panels.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  @@ICONS@@
+  <video id="film" muted playsinline preload="auto" src="replay.mp4" aria-hidden="true"></video>
+  <main id="app">
+    <header>
+      <div class="identity">
+        <svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg>
+        <div><h1>Intersection Pulse</h1><div id="location"></div></div>
+      </div>
+      <div class="metrics">
+        <div class="metric" title="All active, persistent L3 tracks at this sample"><svg class="icon" aria-hidden="true"><use href="#i-users-round"></use></svg><span>Road users</span><strong id="users">-</strong></div>
+        <div class="metric" title="Median moving"><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg><span>Median moving</span><strong id="median">-</strong><small>km/h</small></div>
+        <div class="metric" title="In queue"><svg class="icon" aria-hidden="true"><use href="#i-traffic-cone"></use></svg><span>In queue</span><strong id="queued">-</strong></div>
+        <div class="metric" title="Longest span"><svg class="icon" aria-hidden="true"><use href="#i-ruler"></use></svg><span>Longest span</span><strong id="longest">-</strong><small>m</small></div>
+      </div>
+      <div class="actions">
+        <button id="find" class="icon-btn" aria-label="Find a movement" title="Find a movement"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+        <div class="popup">
+          <button class="icon-btn" id="export" aria-label="Download evidence" title="Download evidence" aria-expanded="false" aria-controls="exports"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></button>
+          <div class="menu" id="exports" hidden>
+            <a href="movements.csv" download><svg class="icon" aria-hidden="true"><use href="#i-file-spreadsheet"></use></svg>Movement ledger <small>CSV</small></a>
+            <a href="time-series.csv" download><svg class="icon" aria-hidden="true"><use href="#i-chart-no-axes-combined"></use></svg>Traffic metrics <small>CSV</small></a>
+            <a href="sections.csv" download><svg class="icon" aria-hidden="true"><use href="#i-layers-3"></use></svg>Road sections <small>CSV</small></a>
+            <a href="journeys.geojson" download><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg>Road journeys <small>GeoJSON</small></a>
+            <a href="queues.geojson" download><svg class="icon" aria-hidden="true"><use href="#i-map-pinned"></use></svg>Queue spans <small>GeoJSON</small></a>
+          </div>
+        </div>
+        <button id="expand" class="icon-btn" aria-label="Full screen" title="Full screen"><svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg></button>
+      </div>
+    </header>
+    <section class="pane primary" id="map-pane" aria-label="North-up road map">
+      <canvas id="map" tabindex="0" aria-label="Interactive road network and observed paths"></canvas>
+      <div class="popup" id="layer-tool">
+        <button id="layers" aria-label="Map and camera layers" aria-expanded="false" aria-controls="layer-menu"><svg class="icon" aria-hidden="true"><use href="#i-layers-3"></use></svg>Layers<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+        <div class="menu" id="layer-menu" hidden>
+          <strong>Road network</strong>
+          <label><input type="checkbox" data-layer="aerial" checked><span>Aerial imagery</span></label>
+          <label><input type="checkbox" data-layer="bands" checked><span>Road geometry</span></label>
+          <label><input type="checkbox" data-layer="paths" checked><span>Journey paths</span></label>
+          <label><input type="checkbox" data-layer="other" checked><span>Sector-only movements</span></label>
+          <label><input type="checkbox" data-layer="queues" checked><span>Queues and spans</span></label>
+          <strong>Observations</strong>
+          <label><input type="checkbox" data-layer="labels"><span>Track IDs</span></label>
+          <label><input type="checkbox" data-layer="speed"><span>Speed labels</span></label>
+          <label><input type="checkbox" data-layer="boxes" checked><span>Camera boxes</span></label>
+          <label><input type="checkbox" data-layer="context"><span>Other detections</span></label>
+        </div>
+      </div>
+      <div class="north" aria-label="North up">N<svg class="icon" aria-hidden="true"><use href="#i-navigation"></use></svg></div>
+      <div class="zoom">
+        <button id="plus" class="icon-btn" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+        <button id="minus" class="icon-btn" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg></button>
+        <button id="fit" class="icon-btn" aria-label="Fit road network" title="Fit road network"><svg class="icon" aria-hidden="true"><use href="#i-scan"></use></svg></button>
+      </div>
+      <div id="key"></div>
+      <div id="route-context" hidden></div>
+      <div class="measure"><span id="scale"></span><small id="credit">Estimated map &middot; &copy; OpenStreetMap contributors, ODbL</small></div>
+    </section>
+    <section class="pane inset" id="camera-pane" aria-label="Synchronized source video">
+      <canvas id="camera" aria-label="Drone view with observed vehicles"></canvas>
+      <div class="source-tag"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg><span>Drone</span><span id="source-frame"></span></div>
+      <button id="swap" class="icon-btn" aria-label="Switch map and camera" title="Switch map and camera"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left-right"></use></svg></button>
+    </section>
+    <aside id="rail">
+      <nav class="tabs" aria-label="Evidence">
+        <button data-tab="inspect" aria-controls="inspect" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-crosshair"></use></svg>Inspect</button>
+        <button data-tab="movements" aria-controls="movements" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>Movements</button>
+        <button data-tab="traffic" aria-controls="traffic" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-chart-no-axes-combined"></use></svg>Traffic</button>
+      </nav>
+      <section id="inspect" class="panel">
+        <div class="inspect-head">
+          <canvas id="crop" width="176" height="116" aria-label="Selected road user"></canvas>
+          <div class="track-title"><h2 id="subject"></h2><div id="status"></div></div>
+          <div class="switcher">
+            <button id="prev-id" class="icon-btn" aria-label="Previous movement" title="Previous movement"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button id="next-id" class="icon-btn" aria-label="Next movement" title="Next movement"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+        <div class="outside" id="outside" hidden>
+          <span>Outside selected movement</span><button id="return">Go to track</button>
+        </div>
+        <div class="readings">
+          <div><span>Speed</span><strong id="velocity">-</strong> <small>km/h</small></div>
+          <div><span>Acceleration</span><strong id="accel">-</strong> <small>m/s&sup2;</small></div>
+          <div><span>Heading</span><strong id="bearing">-</strong> <span id="needle"><svg class="icon" aria-hidden="true"><use href="#i-navigation"></use></svg></span></div>
+        </div>
+        <div class="profile">
+          <div class="split"><span>Speed profile</span><small id="trip-median"></small></div>
+          <div class="scrub">
+            <canvas id="profile"></canvas>
+            <input id="sample" type="range" min="0" max="1" aria-label="Selected movement time">
+          </div>
+          <div class="split axis"><span id="start"></span><span id="end"></span></div>
+        </div>
+        <dl>
+          <div title="L3 origin and destination in the source view"><dt>Camera sectors</dt><dd id="sector">-</dd></div>
+          <div title="L4 route on the north-up map"><dt>Map journey</dt><dd id="route">-</dd></div>
+          <div><dt>Road section</dt><dd id="section">-</dd></div>
+          <div title="Estimated distance between observed centres of this group"><dt>Queue span</dt><dd id="span">-</dd></div>
+        </dl>
+        <div class="trip-tools">
+          <button id="play-trip"><svg class="icon" aria-hidden="true"><use href="#i-circle-play"></use></svg>Play movement</button>
+          <button id="complete" title="Seek to the movement completion"><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg><span id="completion"></span></button>
+        </div>
+        <details id="evidence">
+          <summary>Detection &amp; road evidence<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+          <div id="colours" hidden>
+            <div class="split"><strong>Colour vote</strong><span id="colour"></span></div>
+            <div id="crops"></div>
+          </div>
+          <dl>
+            <div><dt>Detector</dt><dd id="detector">-</dd></div><div><dt>Tracker</dt><dd id="tracker">-</dd></div><div><dt>Display</dt><dd id="display">-</dd></div>
+            <div title="Depth-normalised image-box diagonal, not vehicle length"><dt>Size proxy</dt><dd id="proxy">-</dd></div>
+            <div><dt>Road link</dt><dd id="link">-</dd></div>
+            <div><dt>Approach</dt><dd id="approach">-</dd></div><div><dt>Direction</dt><dd id="direction">-</dd></div><div><dt>Map position</dt><dd id="position">-</dd></div>
+            <div><dt>Queue entry</dt><dd id="arrival">-</dd></div><div><dt>Continuity</dt><dd id="extension">-</dd></div>
+            <div><dt>Observations</dt><dd id="samples">-</dd></div>
+          </dl>
+        </details>
+      </section>
+      <p id="no-selection" hidden>No qualifying movements in this recording.</p>
+      <section id="movements" class="panel" hidden>
+        <div class="filters">
+          <label class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" id="query" placeholder="Find ID, class or route" aria-label="Find ID, class or route" autocomplete="off"></label>
+          <div class="row">
+            <select id="scope" aria-label="Movement scope"></select>
+            <select id="kind" aria-label="Road user class"><option value="">All classes</option></select>
+            <button id="clear-filter" class="icon-btn" aria-label="Clear filters" title="Clear filters"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <button id="route-filter" hidden></button>
+          <div class="split"><strong id="matches"></strong><small id="matches-summary"></small></div>
+        </div>
+        <div class="ledger">
+          <div class="columns"><span>Track</span><span>Camera sectors</span><span>Completion</span></div>
+          <div id="results"></div>
+        </div>
+      </section>
+      <section id="traffic" class="panel" hidden>
+        <div class="segment">
+          <button data-mode="flow" aria-pressed="true">Flow</button>
+          <button data-mode="roads" aria-pressed="false">Roads</button>
+          <button data-mode="queues" aria-pressed="false">Queues</button>
+        </div>
+        <div id="flow">
+          <div id="flow-counts" class="readings"></div>
+          <div class="split panel-heading">
+            <h2>Route volume</h2>
+            <select id="flow-scope" aria-label="Flow grouping">
+              <option value="map">Map journeys</option>
+              <option value="camera">Camera sectors</option>
+            </select>
+          </div>
+          <div id="routes"></div>
+          <div class="split panel-heading"><h2>Movement mix</h2><small>Full recording</small></div>
+          <div id="classes"></div>
+        </div>
+        <div id="roads" hidden>
+          <div class="split panel-heading"><h2>Road sections</h2>
+            <select id="period" aria-label="Road metrics period"><option value="now">At playhead</option><option value="all">Full recording</option></select>
+          </div>
+          <div class="columns road-row"><span>Estimated band</span><span id="band-count"></span><span>km/h med.</span></div>
+          <div id="bands"></div>
+          <button id="clear-band" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>Clear section</button>
+        </div>
+        <div id="queues" hidden>
+          <div class="readings" id="queue-stats"></div>
+          <div class="split panel-heading">
+            <select id="queue-measure" aria-label="Queue measure"><option value="length">Longest span</option><option value="count">Slow and queued</option></select>
+            <small id="queue-legend">Centre to centre, m</small>
+          </div>
+          <div class="scrub">
+            <canvas id="queue-chart"></canvas>
+            <input type="range" id="queue-time" min="0" max="1" aria-label="Queue timeline">
+          </div>
+          <div class="split axis"><span id="queue-start"></span><span id="queue-end"></span></div>
+          <div id="queue-jumps"></div>
+          <h2 class="panel-heading">At playhead</h2>
+          <div id="groups"></div>
+        </div>
+      </section>
+    </aside>
+    <section id="transport" aria-label="Recording timeline">
+      <div class="controls">
+        <button id="restart" class="icon-btn" aria-label="Start of recording" title="Start of recording"><svg class="icon" aria-hidden="true"><use href="#i-skip-back"></use></svg></button>
+        <button id="back" class="icon-btn" aria-label="Previous sample" title="Previous sample"><svg class="icon" aria-hidden="true"><use href="#i-step-back"></use></svg></button>
+        <button id="play" class="icon-btn" aria-label="Play" title="Play"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+        <button id="forward" class="icon-btn" aria-label="Next sample" title="Next sample"><svg class="icon" aria-hidden="true"><use href="#i-step-forward"></use></svg></button>
+        <div class="clock"><strong id="clock"></strong><span id="duration"></span></div>
+        <select id="rate" aria-label="Playback speed">
+          <option value=".5">0.5&times;</option><option value="1" selected>1&times;</option>
+          <option value="2">2&times;</option><option value="4">4&times;</option>
+        </select>
+        <div class="timeline-key"><span>Road users</span><span>Queued</span></div>
+        <button id="peak" title="Seek to longest queue span"><svg class="icon" aria-hidden="true"><use href="#i-ruler"></use></svg>Peak queue</button>
+      </div>
+      <div class="scrub" id="timeline">
+        <canvas id="volume"></canvas>
+        <input type="range" id="seek" min="0" max="1" aria-label="Recording time">
+      </div>
+      <div id="ticks" class="axis"></div>
+    </section>
+    <div id="loading" role="status">Loading replay</div>
+    <div id="error" role="alert" hidden></div>
+    <div id="tooltip" role="tooltip" hidden></div>
+  </main>
+</body>
+</html>

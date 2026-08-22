@@ -1,0 +1,19 @@
+track_id,frame,x,upper,lower,note
+88,9899,378,121,157,white vehicle
+88,10067,555,120,156,near line
+88,10229,696,127,168,angled behind bus
+88,10265,777,143,185,nose partly covered by bus
+88,10481,1192,156,191,white vehicle
+88,10697,1343,152,187,white vehicle
+10165,10475,527,160,175,turquoise rider
+10165,10511,580,159,175,turquoise rider
+10165,10553,637,155,170,turquoise rider
+10165,10637,732,141,154,turquoise rider
+10165,10709,818,129,142,turquoise rider
+10165,10781,910,121,137,turquoise rider
+169,10631,1394,134,167,sign obscures part of blue roof
+169,10643,1408,134,166,sign obscures part of blue roof
+169,10649,1414,132,166,sign obscures part of blue roof
+169,10745,1477,119,157,blue vehicle
+169,10751,1486,118,155,blue vehicle
+169,10757,1495,117,154,blue vehicle

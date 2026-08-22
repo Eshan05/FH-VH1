@@ -1,0 +1,11 @@
+{
+  "video": "11eacd000e574ddf8d96675c8c31bb37c6c96b803ec064611ac4438cdbc63f28",
+  "engine": "c53316438d1439d81dffb6d7f8e7d0691bac9647bb81edc75d4bb09a228fa20d",
+  "tracks": "28be4e47b7d564d34afd649be36752883948ea9fb9e1a167a6856bb0ab06a47a",
+  "opencv": "5.0.0",
+  "numpy": "2.5.2",
+  "torch": "2.11.0+cu128",
+  "trt": "11.5.0.63",
+  "ultralytics": "8.4.126",
+  "gpu": "NVIDIA GeForce GTX 1650"
+}

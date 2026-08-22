@@ -1,0 +1,23 @@
+recording,start_s,end_s,location,state,event,confidence,evidence_or_limit
+Multi_Road,0,68,distant feeder left half toward far crossing,possible residual discharge,M0,medium,Already compact at start; advances through opening; large gaps by 68; onset and prior stop unseen
+Multi_Road,68,143,distant feeder toward crossing,passing platoons,,medium,Variable spacing including open gaps at 68 108 and 142; arrivals not a persistent tail
+Multi_Road,143,158,distant feeder toward crossing,formation,M1,medium,Onset bracket; small cluster by median nose becomes compact
+Multi_Road,158,205,distant feeder toward crossing,waiting and accumulation,M1,high,Near-fixed front with arrivals stacking behind; several lateral files
+Multi_Road,205,304.97,distant feeder toward crossing,sustained queue right truncated,M1,high,Back extends behind white roof; dense at 222 231 288 and final frames; no observed clearance
+Multi_Road,0,185,distant feeder opposite half toward camera,intermittent flow,,medium,Gaps and sparse arrivals; curbside row not counted
+Multi_Road,185,304.97,distant feeder toward camera,dense passing traffic,,medium,Successive vehicles change positions past median nose; hidden continuation prevents excluding downstream delay
+Multi_Road,0,304.97,near divided road both ways and bend,passing traffic with curb parking,,medium,Separate waves near 20 90 160 and 240-300; curb vehicles persist while through traffic passes; isolated slowdowns not a stable front
+Multi_Road,0,304.97,horizontal distant road both directions,heavy flow uncertain,,low,Dense throughout; red truck stationary near building while other vehicles move; glare and tiny vehicles prevent confirming or excluding transient lines
+Multi_Road,0,304.97,service accesses behind buildings and far crossing beyond bridge,indeterminate,,low,Occlusion and perspective; no negative assigned
+Intersection,0,270,upper right toward centre,intermittent flow,,high,Short bunches separated by gaps; no sustained tail; fixed curb vehicles
+Intersection,270,294,upper right toward centre,approaching platoons,,medium,Volume increases but vehicles progress through
+Intersection,294,310,upper right toward centre,formation,I1,medium,Onset bracket; turning vehicles slow near opening; growing compact files
+Intersection,310,365,upper right toward centre,creeping with partial releases,I1,high,Successive vehicles advance but no clear empty interval; long vehicle progresses down line
+Intersection,365,399.43,upper right toward centre,stop and go right truncated,I1,high,Turning bus occupies centre; line replenishes and remains at end
+Intersection,0,399.43,centre toward upper right,passing traffic,,medium,Counterflow continues with intermittent yielding near junction; no distinct sustained tail
+Intersection,0,399.43,lower left toward centre,passing platoons,,medium,Groups including 220-250 and 280-310 pass; persistent curb row excluded
+Intersection,0,399.43,centre toward lower left,passing traffic,,medium,Moving pulses and persistent roadside objects; no sustained queue identified
+Intersection,0,399.43,upper left side street both ways,light access and parking,,medium,Mostly open pavement between buildings; isolated turns and curb vehicles; hidden continuation
+Intersection,0,380,lower right side street both ways,turning and intermittent yielding,,medium,Vehicle manoeuvres around 194-214 and pulses around 220-250; no clear sustained waiting line
+Intersection,380,399.43,lower right mouth toward junction,possible brief hold,,low,Blue vehicle and followers hesitate during turn; tree masks upstream; not counted separately
+Intersection,0,399.43,minor entrances and central turning area,indeterminate,,low,Turning conflicts and roadside parking are not independent through queues
