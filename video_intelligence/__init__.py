@@ -1,0 +1,2 @@
+"""Video intelligence challenge utilities."""
+
