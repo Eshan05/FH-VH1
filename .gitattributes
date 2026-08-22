@@ -1,0 +1,6 @@
+# The accuracy runners verify these frozen inputs by byte-level SHA-256.
+/.experiments/spatial-grounding/accuracy/blind.py text eol=lf
+/.experiments/spatial-grounding/accuracy/extension.py text eol=lf
+/.experiments/spatial-grounding/accuracy/rickshaw_marks.json text eol=lf
+/.experiments/spatial-grounding/accuracy/rickshaw_fresh.json text eol=lf
+/.experiments/spatial-grounding/accuracy/rickshaw_mixed.json text eol=lf

@@ -213,6 +213,17 @@ class RoadUserDetector:
         use_fp16: bool,
     ) -> None:
         self.backend = backend
+        self._roi_mask_key: tuple[object, ...] | None = None
+        self._roi_mask: np.ndarray | None = None
+        self.confidence = confidence
+        self.nms_iou = nms_iou
+        self.max_detections = max_detections
+        if backend == "ednet-trt":
+            from .ednet_trt import EDNetEngine
+
+            self.engine = EDNetEngine(Path(model_path), device, image_size)
+            self.names = EDNET_CANONICAL_NAMES
+            return
         if backend == "ednet":
             ednet_root = Path(".experiments/EDNet").resolve()
             if not ednet_root.is_dir():
@@ -228,9 +239,6 @@ class RoadUserDetector:
             self.model = YOLO(model_path)
         self.device = device
         self.image_size = image_size
-        self.confidence = confidence
-        self.nms_iou = nms_iou
-        self.max_detections = max_detections
         self.use_fp16 = use_fp16 and device != "cpu"
         self.source_names = self.model.names
         if backend == "ednet":
@@ -251,8 +259,6 @@ class RoadUserDetector:
             ]
         if not self.allowed_classes:
             raise ValueError(f"Model {model_path!r} does not contain any supported road-user classes")
-        self._roi_mask_key: tuple[object, ...] | None = None
-        self._roi_mask: np.ndarray | None = None
 
     def _get_roi_mask(
         self, width: int, height: int, polygons: list[np.ndarray]
@@ -267,6 +273,12 @@ class RoadUserDetector:
         return self._roi_mask
 
     def _infer(self, image: np.ndarray) -> DetectionSet:
+        if self.backend == "ednet-trt":
+            rows = self.engine(image)
+            # EDNet's end-to-end head already suppresses duplicates within each tile.
+            rows = rows[rows[:, 4] > self.confidence]
+            classes = np.asarray([EDNET_CLASS_REMAP[int(c)] for c in rows[:, 5]], dtype=np.int32)
+            return DetectionSet(rows[:, :4].clip(0, image.shape[0]), rows[:, 4], classes)
         precision_args = (
             {"half": self.use_fp16}
             if self.backend == "ednet"
@@ -823,7 +835,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("video", help="Path to an input video")
     parser.add_argument(
         "--backend",
-        choices=("ultralytics", "ednet", "geotrax"),
+        choices=("ultralytics", "ednet", "ednet-trt", "geotrax"),
         default="ultralytics",
         help="Detector implementation",
     )
@@ -871,6 +883,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def validate_args(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
+    if args.backend == "ednet-trt" and (
+        args.mode != "tiled" or args.tile_size != args.image_size or args.fp16 or not args.device.isdecimal()
+    ):
+        parser.error("ednet-trt requires tiled FP32, equal tile/image sizes and a CUDA device index")
     if args.start < 0 or args.duration < 0:
         parser.error("--start and --duration must be non-negative")
     if args.stride < 1:
