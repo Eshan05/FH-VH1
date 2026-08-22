@@ -1,0 +1,8 @@
+{
+  "method": "Visual review before lane inference. Approximate roof centre x in 864x600 raw east crop. Cars, vans, trucks and buses only. Compare +/-30 source frames for stationary chains. Curbside white car near (620,270) excluded.",
+  "samples": [
+    {"frame":10040, "median":[430,525,641], "outer":[414,470,586,684], "stationary_chain":0},
+    {"frame":10340, "median":[385,510,600,678], "outer":[408,550,615], "stationary_chain":0},
+    {"frame":10640, "median":[333,396,466,518,580,680], "outer":[356,425,505,580,641,712], "stationary_chain":0}
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "video": "Intersection_Merged.MP4",
+  "reference": 9890,
+  "frames": 11971,
+  "width": 3840,
+  "height": 2160,
+  "scale": 3,
+  "nominal_fps": 30,
+  "seconds_per_nominal_second": 1.001,
+  "stride": 6,
+  "center": [
+    2050,
+    1120
+  ],
+  "arms": {
+    "BANER W": [
+      -2050,
+      880
+    ],
+    "BANER E": [
+      1790,
+      -870
+    ],
+    "NORTH": [
+      -1000,
+      -1120
+    ],
+    "SOUTH": [
+      1150,
+      1040
+    ]
+  },
+  "movement_criteria": {
+    "minimum_observations": 15,
+    "minimum_displacement_pixels": 180,
+    "minimum_endpoint_radius_pixels": 300,
+    "maximum_center_pass_radius_pixels": 900
+  },
+  "queue_gap_m": 12,
+  "hold_px": 4,
+  "direction_px": 12,
+  "direction_cos": 0.72,
+  "person_samples": 15,
+  "vehicle_samples": 5,
+  "slow_kmh": 1.5,
+  "queue": {
+    "keep_speed": 0.035,
+    "entry_speed": 0.03,
+    "arrival_keep": 0.075,
+    "arrival_entry": 0.045,
+    "reverse": -0.02,
+    "lateral_limit": 1.5,
+    "progress": 0.05,
+    "min_spacing": 0.1,
+    "max_spacing": 1.35,
+    "side_gap": 0.52,
+    "arrival_min": 6,
+    "arrival_max": 65,
+    "arrival_side": 30,
+    "advance": 16,
+    "net": 10,
+    "gap_ticks": 2,
+    "min_ticks": 3,
+    "window_seconds": 2
+  },
+  "location": "Radha Chowk, Baner, Pune",
+  "geometry": "intersection.json",
+  "roads": {
+    "UR": {
+      "inbound": "UR in",
+      "outbound": "UR out",
+      "continue_to": "LL",
+      "audit_direction": false
+    },
+    "LL": {
+      "inbound": "LL in",
+      "outbound": "LL out",
+      "continue_to": "UR",
+      "audit_direction": false
+    },
+    "UL": {
+      "inbound": "UL in",
+      "outbound": "UL out",
+      "continue_to": "LR",
+      "audit_direction": true
+    },
+    "LR": {
+      "inbound": "LR in",
+      "outbound": "LR out",
+      "continue_to": "UL",
+      "audit_direction": true
+    }
+  },
+  "band_regions": {
+    "NW-E/paint1/median": "UR in",
+    "NW-E/paint1/outer": "UR in",
+    "NW-E/cap2/median": "UR in",
+    "NW-E/cap2/outer": "UR in",
+    "NW-W/stream1/median": "UR out",
+    "NW-W/stream1/outer": "UR out",
+    "SE-E/side1/median": "LL out",
+    "SE-E/side1/outer": "LL out",
+    "SE-W/side1/median": "LL in",
+    "SE-W/side1/outer": "LL in"
+  }
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intersection Pulse | Aggregate Insight</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LEVEL 3 / AGGREGATE INSIGHT</p>
+        <h1>Intersection Pulse</h1>
+      </div>
+      <div class="source-meta" id="source-meta"></div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Aggregate views">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="flow">Flow</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="speed">Speed</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="occupancy">Occupancy</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="evidence">Evidence</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="replay" hidden>Replay</button>
+    </nav>
+
+    <main>
+      <section class="kpi-grid" aria-label="Key metrics">
+        <article class="kpi"><span>Persistent tracks</span><strong id="kpi-tracks">0</strong><small>across this sample</small></article>
+        <article class="kpi"><span>Vehicle movements</span><strong id="kpi-vehicles">0</strong><small>qualifying OD traversals</small></article>
+        <article class="kpi"><span>Pedestrian movements</span><strong id="kpi-pedestrians">0</strong><small>road sector changes</small></article>
+        <article class="kpi"><span>Peak stopped / slow</span><strong id="kpi-slow">0</strong><small>motor vehicles, not queue</small></article>
+        <article class="kpi"><span>Moving median</span><strong id="kpi-speed">0</strong><small>km/h across sampled frames</small></article>
+      </section>
+
+      <section class="finding" aria-labelledby="finding-title">
+        <p>OPERATIONAL FINDING</p>
+        <h2 id="finding-title"></h2>
+        <div id="finding-body"></div>
+      </section>
+
+      <section class="view is-active" id="view-flow" role="tabpanel">
+        <div class="view-heading">
+          <div>
+            <h2>Origin and destination</h2>
+            <p id="selection"></p>
+          </div>
+          <div class="segmented" role="group" aria-label="Movement mode filter">
+            <button class="segment is-active" type="button" data-mode="all">All</button>
+            <button class="segment" type="button" data-mode="vehicle">Vehicles</button>
+            <button class="segment" type="button" data-mode="pedestrian">Pedestrians</button>
+          </div>
+        </div>
+
+        <div class="flow-layout">
+          <div class="scene-column">
+            <div class="scene-shell">
+              <img id="scene-image" src="assets/intersection.jpg" alt="Aerial view of the analyzed intersection" />
+              <canvas id="flow-canvas" aria-label="Origin-destination flow overlay"></canvas>
+              <span id="reference-label" hidden>Reference image</span>
+            </div>
+            <div id="sample-controls" hidden>
+              <label for="sample-range" id="sample-time"></label>
+              <input type="range" id="sample-range" min="0" step="1" aria-label="Track observation" />
+              <button class="track-button" type="button" id="sample-replay" hidden>Replay sample</button>
+            </div>
+          </div>
+          <aside class="movement-list" id="routes" aria-label="Observed movements">
+            <div class="movement-list-head">
+              <span>Origin to destination</span>
+              <span>Count</span>
+            </div>
+            <div id="movement-list"></div>
+            <div id="ids"></div>
+            <p class="audit-note" id="movement-criteria"></p>
+          </aside>
+          <aside id="inspector" aria-label="Movement details" hidden>
+            <div class="inspect-head">
+              <select id="track-picker" aria-label="Qualifying movement"></select>
+              <button class="track-button" type="button" id="close-inspector">Show routes</button>
+            </div>
+            <div class="track-heading">
+              <div>
+                <h3 id="inspect-route"></h3>
+                <p id="inspect-completion"></p>
+              </div>
+              <canvas id="vehicle-crop" width="240" height="160" aria-label="Selected vehicle in the source frame" hidden></canvas>
+            </div>
+            <dl class="track-data">
+              <div><dt>Detector</dt><dd id="inspect-detector"></dd></div>
+              <div><dt>Tracker</dt><dd id="inspect-tracker"></dd></div>
+              <div><dt>Displayed</dt><dd id="inspect-display"></dd></div>
+              <div><dt>Label source</dt><dd id="inspect-basis"></dd></div>
+              <div><dt>Sample speed</dt><dd id="inspect-speed"></dd></div>
+              <div><dt>Median speed</dt><dd id="inspect-median"></dd></div>
+            </dl>
+            <div class="queue-status">
+              <h4 id="inspect-queue"></h4>
+              <p id="inspect-arrival"></p>
+              <p id="inspect-extension"></p>
+            </div>
+          </aside>
+        </div>
+        <div class="chart-layout">
+          <article class="chart-panel"><h3>Cumulative movements / all modes</h3><canvas class="chart-canvas" id="trend"></canvas></article>
+          <article class="chart-panel"><h3>Persistent tracks by class</h3><div id="classes"></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-speed" role="tabpanel" hidden>
+        <div class="view-heading">
+          <div>
+            <h2>Speed profile through the sample</h2>
+            <p>Estimated motor vehicle speeds above <span class="slow-kmh"></span> km/h. Not survey calibrated.</p>
+          </div>
+        </div>
+        <div class="chart-layout">
+          <article class="chart-panel">
+            <h3>Median moving speed</h3>
+            <canvas id="speed-series" class="chart-canvas"></canvas>
+          </article>
+          <article class="chart-panel">
+            <h3>Observations by speed (km/h)</h3>
+            <div id="speed-histogram"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-occupancy" role="tabpanel" hidden>
+        <div class="view-heading">
+          <div>
+            <h2>Slow and static occupancy</h2>
+            <p>All active road users vs motor vehicles above and below the <span class="slow-kmh"></span> km/h threshold.</p>
+          </div>
+        </div>
+        <div class="chart-layout">
+          <article class="chart-panel">
+            <h3>Active / <span style="color:#983073">Moving</span> / <span style="color:#ae5500">Stopped or slow</span></h3>
+            <canvas id="occupancy-series" class="chart-canvas"></canvas>
+          </article>
+          <article class="chart-panel">
+            <h3>Stopped / slow occupancy by road arm</h3>
+            <div id="arm-bars"></div>
+          </article>
+        </div>
+        <p class="limitation" id="occupancy-disclaimer"></p>
+      </section>
+
+      <section class="view" id="view-evidence" role="tabpanel" hidden>
+        <div class="view-heading">
+          <div>
+            <h2>Movement evidence ledger</h2>
+            <p>Completion times refer to the source video. Speeds are track estimates.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Track</th>
+                <th>Class</th>
+                <th>Movement</th>
+                <th>Completed</th>
+                <th>Median speed</th>
+                <th>Observations</th>
+              </tr>
+            </thead>
+            <tbody id="evidence-body"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="view" id="view-replay" role="tabpanel" hidden>
+        <div class="replay-head">
+          <h2 id="replay-title">Intersection replay</h2>
+          <button class="track-button" type="button" id="open-ledger">Movement ledger</button>
+        </div>
+        <video controls muted playsinline preload="metadata"></video>
+        <div class="replay-info">
+          <output id="clock" aria-live="off"></output>
+          <div id="replay-events" aria-label="Completed at this frame"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

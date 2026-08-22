@@ -1,0 +1,43 @@
+{
+  "level": "l3",
+  "source_sha256": "1e2929193cac92169f5d1352e748a88abe4251572243a0e929c298e3dfb04971",
+  "scope": "Exploratory same-clip review. 120-130s source contact sheet, vehicle identity checked against L2 endpoints. Not held out: earlier aggregate results known.",
+  "cases": [
+    {
+      "track_id": 37,
+      "origin": "BANER W",
+      "destination": "BANER E",
+      "expected": true
+    },
+    {
+      "track_id": 132,
+      "origin": "BANER W",
+      "destination": "BANER E",
+      "expected": true
+    },
+    {
+      "track_id": 128,
+      "origin": "BANER E",
+      "destination": "BANER W",
+      "expected": true
+    },
+    {
+      "track_id": 1,
+      "origin": "BANER E",
+      "destination": "BANER W",
+      "expected": false
+    },
+    {
+      "track_id": 84,
+      "origin": "BANER W",
+      "destination": "BANER E",
+      "expected": false
+    },
+    {
+      "track_id": 76,
+      "origin": "BANER W",
+      "destination": "BANER E",
+      "expected": false
+    }
+  ]
+}
