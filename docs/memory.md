@@ -82,3 +82,12 @@ Use one evolving pipeline:
 - EDNet is the only requested aerial architecture currently backed by an official runnable repository and released VisDrone weights. WCD-YOLOv11 and YOLOv10-IAD are write-up comparisons unless reproducible official weights appear. “YOLO11 + CoordAtt” is a family of modifications, not one canonical checkpoint.
 - RF-DETR Small ran locally but low-threshold tiled output produced too many overlapping false positives; it is not the current lead.
 - FastTrack is the practical ByteTrack alternative for this scene. TrackTrack is strong on MOT17/MOT20/DanceTrack but lost too many observations in the local aerial test. Appearance-heavy ReID is unreliable on many 5-15 px targets; reserve it for offline stitching of sufficiently large crops.
+
+## L2 Decision
+
+- Keep EDNet-M + FastTrack as the source of boxes, classes, and IDs. Geo-trax 1.4.0 is selected only for its Stabilo frame homographies on the Intersection clip.
+- The stabilized run preserves all 14,022 L1 observations, 224 kinematic IDs, classes, boxes, and validity flags. Long/stationary counts remain 57/47; median moving-track speed change is 0.00 km/h and median absolute change is 0.19 km/h.
+- Stabilo lowers acceleration noise overall: 76 moving tracks improve versus 32 worsen, and median track p95 acceleration changes by -0.031 m/s^2.
+- SAHI is not selected (about 2.9 to 0.3 FPS with questionable extra tiny boxes). SAM is not active because masks do not improve coarse class, colour, or kinematics here. Multi Road retains the earlier telemetry-only projection.
+- Export local East/North plus per-object latitude/longitude. A manually checked Baner Road width of about 17.5 m is only an independent scale sanity check, not calibration ground truth.
+- One OSM snapshot covers both views: Baner Road is two one-way primary ways with two lanes each; the cross road is tertiary with four lanes. Six signal nodes are present and no maxspeed is tagged. Intersection vehicle projections are a median 4.58 m from primary/tertiary centerlines (84.0% within 15 m), which supports alignment but not surveyed scale or speed accuracy.

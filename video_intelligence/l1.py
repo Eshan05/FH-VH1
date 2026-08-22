@@ -56,6 +56,18 @@ EDNET_CANONICAL_NAMES = {
     6: "van",
     7: "tricycle",
 }
+GEOTRAX_CLASS_REMAP = {
+    0: 2,  # Car (including vans) -> car
+    1: 4,  # Bus -> bus
+    2: 5,  # Truck -> truck
+    3: 3,  # Motorcycle -> motorcycle
+}
+GEOTRAX_CANONICAL_NAMES = {
+    2: "car",
+    3: "motorcycle",
+    4: "bus",
+    5: "truck",
+}
 CLASS_COLORS = {
     "person": (66, 180, 255),
     "bicycle": (255, 190, 80),
@@ -221,11 +233,22 @@ class RoadUserDetector:
         self.max_detections = max_detections
         self.use_fp16 = use_fp16 and device != "cpu"
         self.source_names = self.model.names
-        self.names = EDNET_CANONICAL_NAMES if backend == "ednet" else self.source_names
-        allowed_names = EDNET_ROAD_USER_NAMES if backend == "ednet" else ROAD_USER_NAMES
-        self.allowed_classes = [
-            class_id for class_id, name in self.source_names.items() if name in allowed_names
-        ]
+        if backend == "ednet":
+            self.names = EDNET_CANONICAL_NAMES
+            allowed_names = EDNET_ROAD_USER_NAMES
+            self.allowed_classes = [
+                class_id for class_id, name in self.source_names.items() if name in allowed_names
+            ]
+        elif backend == "geotrax":
+            self.names = GEOTRAX_CANONICAL_NAMES
+            self.allowed_classes = list(GEOTRAX_CLASS_REMAP)
+        else:
+            self.names = self.source_names
+            self.allowed_classes = [
+                class_id
+                for class_id, name in self.source_names.items()
+                if name in ROAD_USER_NAMES
+            ]
         if not self.allowed_classes:
             raise ValueError(f"Model {model_path!r} does not contain any supported road-user classes")
         self._roi_mask_key: tuple[object, ...] | None = None
@@ -265,6 +288,10 @@ class RoadUserDetector:
         classes = result.boxes.cls.detach().cpu().numpy().astype(np.int32)
         if self.backend == "ednet":
             classes = np.asarray([EDNET_CLASS_REMAP[int(value)] for value in classes], dtype=np.int32)
+        elif self.backend == "geotrax":
+            classes = np.asarray(
+                [GEOTRAX_CLASS_REMAP[int(value)] for value in classes], dtype=np.int32
+            )
         return DetectionSet(
             boxes=result.boxes.xyxy.detach().cpu().numpy().astype(np.float32),
             scores=result.boxes.conf.detach().cpu().numpy().astype(np.float32),
@@ -796,7 +823,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("video", help="Path to an input video")
     parser.add_argument(
         "--backend",
-        choices=("ultralytics", "ednet"),
+        choices=("ultralytics", "ednet", "geotrax"),
         default="ultralytics",
         help="Detector implementation",
     )

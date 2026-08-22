@@ -200,7 +200,7 @@ def parse_table(lines: list[str], styles: dict[str, ParagraphStyle], width: floa
     return table
 
 
-def markdown_story(markdown: str, doc_width: float) -> list:
+def markdown_story(markdown: str, doc_width: float, deck_text: str) -> list:
     styles = make_styles()
     lines = markdown.splitlines()
     story: list = []
@@ -241,7 +241,7 @@ def markdown_story(markdown: str, doc_width: float) -> list:
                 story.append(Paragraph(inline_markup(stripped[2:]), styles["title"]))
                 story.append(
                     Paragraph(
-                        "Solo submission | Continuous detection, persistent identities, and trajectory exports from supplied 4K drone footage",
+                        deck_text,
                         styles["deck"],
                     )
                 )
@@ -292,7 +292,11 @@ def page_chrome(canvas, doc) -> None:
     canvas.line(doc.leftMargin, page_height - 15 * mm, page_width - doc.rightMargin, page_height - 15 * mm)
     canvas.setFont("Helvetica-Bold", 7.5)
     canvas.setFillColor(TEAL)
-    canvas.drawString(doc.leftMargin, page_height - 11.5 * mm, "LEVEL 1 | DETECTION & TRACKING")
+    canvas.drawString(
+        doc.leftMargin,
+        page_height - 11.5 * mm,
+        getattr(doc, "level_label", "VIDEO INTELLIGENCE HACKATHON"),
+    )
     canvas.setFont("Helvetica", 7.5)
     canvas.setFillColor(MUTED)
     canvas.drawRightString(page_width - doc.rightMargin, 10 * mm, f"PAGE {doc.page}")
@@ -301,6 +305,21 @@ def page_chrome(canvas, doc) -> None:
 
 def build_pdf(source: Path, output: Path) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
+    markdown = source.read_text(encoding="utf-8")
+    title_match = re.search(r"^#\s+(.+)$", markdown, re.MULTILINE)
+    title = title_match.group(1) if title_match else "Video Intelligence Submission"
+    if title.startswith("L2:"):
+        level_label = "LEVEL 2 | OBJECT-LEVEL INSIGHT"
+        deck_text = (
+            "Solo submission | Track-level classification, colour evidence, and "
+            "telemetry-grounded metric kinematics"
+        )
+    else:
+        level_label = "LEVEL 1 | DETECTION & TRACKING"
+        deck_text = (
+            "Solo submission | Continuous detection, persistent identities, and trajectory "
+            "exports from supplied 4K drone footage"
+        )
     doc = SimpleDocTemplate(
         str(output),
         pagesize=A4,
@@ -308,11 +327,12 @@ def build_pdf(source: Path, output: Path) -> None:
         leftMargin=17 * mm,
         topMargin=21 * mm,
         bottomMargin=17 * mm,
-        title="L1: Road-User Detection and Stable Tracking from 4K Drone Video",
+        title=title,
         subject="FlytBase Visual Intelligence Hackathon Level 1 submission",
         author="Solo hackathon submission",
     )
-    story = markdown_story(source.read_text(encoding="utf-8"), doc.width)
+    doc.level_label = level_label
+    story = markdown_story(markdown, doc.width, deck_text)
     doc.build(story, onFirstPage=page_chrome, onLaterPages=page_chrome)
 
 
