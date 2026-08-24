@@ -49,9 +49,9 @@ Use [330/map](330/map/) for the film. Coordinates are longitude, latitude in Geo
 
 Guarded offline queues are the default. The primary export has 289 group snapshots (not distinct jams), 165 supported visible extents and five motion disputes. A confirmed dwell can be backdated only when preceding one-second travel also supports slow movement. Isolated unassigned motorcycles more than 1.25 m beside the line between slow neighbours need not split it. CSV estimated_m is geometry only, never a substitute for visible_m. This is one recording, not independent validation.
 
-The previous map and viewer are preserved in 330/map-causal and index-causal.html. The rendered network.mp4 and historical browser/video checks below refer to that earlier export. For fresh builds run network_body.py before network_export.py (guarded-checks.csv); pass --legacy to both for the older queue rules and map-legacy output. This flag does not make the rest of the pipeline real-time.
+The previous map and viewer are preserved in 330/map-causal and index-causal.html. The rendered network.mp4 and historical browser/video checks below refer to that earlier export. For fresh builds run network_reports.py network_body before network_reports.py network_export (guarded-checks.csv); pass --legacy to both for the older queue rules and map-legacy output. This flag does not make the rest of the pipeline real-time.
 
-**Operational queue-only replay:** run network_bounded.py --out <new.csv> (1 second budget), or add --lag 0 or --lag 2. The archived map-causal name is historical; it is NOT a zero-lookahead pipeline. See [bounded evaluation](../accuracy/queue-trial/lag.md).
+**Operational queue-only replay:** run network_queues.py network_bounded --out <new.csv> (1 second budget), or add --lag 0 or --lag 2. The archived map-causal name is historical; it is NOT a zero-lookahead pipeline. See [bounded evaluation](../accuracy/queue-trial/lag.md).
 
 ## Checks and limits
 
@@ -67,16 +67,16 @@ The previous map and viewer are preserved in 330/map-causal and index-causal.htm
 This is an offline, project-local experiment, not a clean-checkout release or a real-time benchmark. From `.experiments/spatial-grounding/calibration` with the project's `artifacts/pybench/env-3.12` active:
 
 ```powershell
-rtk proxy python -B -m unittest check_network check_playback check_continuity check_east check_junction check_approach check_road_flow check_elevation
+rtk proxy python -B -m unittest check_traffic check_elevation
 ```
 
 The work depends on existing locally registered data: `artifacts/originals/Intersection_Merged.MP4`, `artifacts/l3/verified/intersection.srt`, the read-only L3 transforms, calibration and road survey files, `road-flow`, `approach-flow`, `junction-flow`, `eastbound/continuity` including the previous detector caches, playback matrices and `anchor-arc.csv`. The new crop step uses the local EDNet TensorRT engine and ROI from `artifacts/pybench/trtIntersection120/summary.json`. Preserve these inputs.
 
 Build order in a fresh experiment copy with the prior evidence present, not over the saved results. Most outputs use exclusive creation; existing crop files can be reused. Run each Python script with `rtk proxy python -B`:
 
-1. `network_crops.py south`, `network_crops.py north 330`, then `network_flow.py south` and `network_flow.py north`. Only the main clip had eligible B ends.
-2. `network_build.py`, `network_body.py`, `network_export.py`, `network_partial.py`. The final map tables supersede intermediate candidates in each window's `positions.csv.gz`.
-3. `network_review.py`, `network_review.py --partial`, `network_queue_review.py`, `network_movie.py`. Rendering uses FFmpeg, the local camera registration and Windows Segoe UI fonts.
-4. Compile `network_view.ts` with TypeScript 7.0.2: `rtk proxy tsc --ignoreConfig --target es2022 --lib es2022,dom --module esnext --strict --skipLibCheck --noEmitOnError --outDir ../network-pass/view network_view.ts`. Use the actual TypeScript 7 executable if not on PATH. Run `network_pack.py <path-to-lucide-static>` using the local Lucide package (0.577.0 here). The resulting viewer includes its icons, license and video.
+1. `network_evidence.py network_crops south`, `network_evidence.py network_crops north 330`, then `network_evidence.py network_flow south` and `network_evidence.py network_flow north`. Only the main clip had eligible B ends.
+2. `network_evidence.py network_build`, `network_reports.py network_body`, `network_reports.py network_export`, `network_reports.py network_partial`. The final map tables supersede intermediate candidates in each window's `positions.csv.gz`.
+3. `network_runs.py network_review`, `network_runs.py network_review --partial`, `network_runs.py network_queue_review`, `network_media.py network_movie`. Rendering uses FFmpeg, the local camera registration and Windows Segoe UI fonts.
+4. Compile `network_view.ts` with TypeScript 7.0.2: `rtk proxy tsc --ignoreConfig --target es2022 --lib es2022,dom --module esnext --strict --skipLibCheck --noEmitOnError --outDir ../network-pass/view network_view.ts`. Use the actual TypeScript 7 executable if not on PATH. Run `network_media.py network_pack <path-to-lucide-static>` using the local Lucide package (0.577.0 here). The resulting viewer includes its icons, license and video.
 
 Map fit: [OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright). The [protocol](../calibration/network_protocol.md) links the research behind the controls.

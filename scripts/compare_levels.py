@@ -6,16 +6,16 @@ from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter
 
-from video_intelligence.level_config import DEFAULT_PROFILE, L3Config, L4Config
-from video_intelligence.level_inputs import (
+from video_intelligence.shared.level_config import DEFAULT_PROFILE, L3Config, L4Config
+from video_intelligence.shared.level_inputs import (
     digest,
     kinematics,
     registered_frames,
     transform_path,
 )
-from video_intelligence.movements import MOVEMENT_METHODS, crossings
-from video_intelligence.queue_methods import QUEUE_METHODS
-from video_intelligence.road_geometry import RoadGeometry
+from video_intelligence.analysis.movements import MOVEMENT_METHODS, crossings
+from video_intelligence.analysis.queue_methods import QUEUE_METHODS
+from video_intelligence.shared.road_geometry import RoadGeometry
 
 
 def score(level, rows, cases):

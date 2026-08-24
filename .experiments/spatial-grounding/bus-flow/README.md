@@ -1,7 +1,7 @@
 # Large-bus trial and south exit probe
 
 Use the pybench 3.12 interpreter from .experiments/spatial-grounding.
-Commands: flow_video.py --bus, verify_flow.py --bus, bus_eval.py, bus_video.py.
+Commands: flow_runs.py flow_video --bus, flow_runs.py verify_flow --bus, vehicle_runs.py bus_eval, vehicle_runs.py bus_video.
 Requires the rider-flow inputs and outputs plus existing tracking/merge replays.
 FFmpeg refuses overwrite. bus.mp4 shows first/last 5s, original at left.
 
@@ -17,8 +17,8 @@ track outputs except those flags. All 197 reference checks use frame-specific
 ID aliases. Additional saved replays matched no pairs on Intersection120 or
 Multi_Road120. Not a general solution to duplicate IDs or stationary artifacts.
 
-south_probe.py requires TensorRT. It collects proposals near the manually
-reviewed minibus over 25 sampled frames in the 2048,880 tile. south_replay.py
+vehicle_runs.py south_probe requires TensorRT. It collects proposals near the manually
+reviewed minibus over 25 sampled frames in the 2048,880 tile. vehicle_runs.py south_replay
 compares L1 ROI filtering and FastTrack on only those proposals, not full-scene
 tracking. Original ROI rejects all 31 proposals. Trial extension admits one
 continuous track. This tightly scoped test cannot measure false positives

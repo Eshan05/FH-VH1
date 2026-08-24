@@ -1,6 +1,6 @@
 """Extend observed inbound pairs across the central gap, never across a lost ID."""
 from arms import *
-from network_groups import family
+from network_queues import family
 from collections import deque
 incoming={k:np.array(p,float) for k,p in arms.items() if k.endswith(' in')}
 core=cv2.convexHull(np.float32([pt for k,p in arms.items() for pt in (p[2:] if k in incoming else p[:2])]))

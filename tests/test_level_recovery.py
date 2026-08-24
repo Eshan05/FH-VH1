@@ -7,9 +7,9 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from video_intelligence.level_config import L4Config
-from video_intelligence.tiled import TRACKING, Capture
-from video_intelligence.vehicle_labels import LABEL_METHODS, present
+from video_intelligence.shared.level_config import L4Config
+from video_intelligence.tracking.tiled import TRACKING, Capture
+from video_intelligence.tracking.vehicle_labels import LABEL_METHODS, present
 
 NAMES = ["person", "bicycle", "car", "motorcycle", "bus", "truck", "van", "tricycle"]
 

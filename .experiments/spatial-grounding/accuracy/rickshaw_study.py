@@ -11,12 +11,13 @@ import shared_tracking as shared
 from reference import inside, offset
 from shared_tracking import score
 
-from video_intelligence import pipeline, tiled
-from video_intelligence.level_config import L4Config
-from video_intelligence.level_inputs import digest
-from video_intelligence.road_geometry import RoadGeometry
-from video_intelligence.tracking_methods import DEFAULT_TRACKING
-from video_intelligence.vehicle_labels import (
+from video_intelligence import pipeline
+from video_intelligence.tracking import tiled
+from video_intelligence.shared.level_config import L4Config
+from video_intelligence.shared.level_inputs import digest
+from video_intelligence.shared.road_geometry import RoadGeometry
+from video_intelligence.tracking.tracking_methods import DEFAULT_TRACKING
+from video_intelligence.tracking.vehicle_labels import (
     DEFAULT_VEHICLE_LABELS,
     LABEL_METHODS,
     present,

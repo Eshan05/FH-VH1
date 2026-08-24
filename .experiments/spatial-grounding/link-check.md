@@ -1,6 +1,6 @@
 # Baner Road: opposing carriageways
 
-Run link_check.py from FH-VH1 using artifacts/pybench/env-3.12/Scripts/python.exe.
+Run flow_runs.py link_check from FH-VH1 using artifacts/pybench/env-3.12/Scripts/python.exe.
 Uses artifacts/l3/approach30/kinematics.csv, the Intersection original and
 baner.osm ([OSM API extent](https://api.openstreetmap.org/api/0.6/map?bbox=73.7698,18.5645,73.7734,18.5675);
 [OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright)).

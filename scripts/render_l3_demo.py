@@ -1,7 +1,7 @@
 """Compatibility entry point for existing L3 replay commands."""
 
 from video_intelligence.l3 import main, render
-from video_intelligence.movements import (
+from video_intelligence.analysis.movements import (
     MOTOR_VEHICLE_CLASSES,
     Movement,
     build_movements,
@@ -20,7 +20,7 @@ __all__ = [
 
 def __getattr__(name):
     if name == "ARM_NAMES":
-        from video_intelligence.level_config import L3Config
+        from video_intelligence.shared.level_config import L3Config
 
         return L3Config.load().names
     raise AttributeError(name)

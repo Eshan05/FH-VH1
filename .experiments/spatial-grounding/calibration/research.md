@@ -12,7 +12,7 @@ Decision: retain telemetry projection as baseline. Separate projection, object a
 
 ## Local test
 
-Run anchor_audit.py using artifacts/pybench/env-3.12 from the project. Requires existing L3 approach30, transforms, MP4 and ffmpeg. Video output refuses overwrite. anchors.csv uses original L3 labels, not later class reassignments. Video is an 8 s centre crop at 5 fps. Measurements use all valid non-person/non-bicycle observations across the 30 s window, including repeats of each track.
+Run optics_runs.py anchor_audit using artifacts/pybench/env-3.12 from the project. Requires existing L3 approach30, transforms, MP4 and ffmpeg. Video output refuses overwrite. anchors.csv uses original L3 labels, not later class reassignments. Video is an 8 s centre crop at 5 fps. Measurements use all valid non-person/non-bicycle observations across the 30 s window, including repeats of each track.
 
 L2 uses bottom centres for stabilized kinematics. discover.py uses centres to derive road geometry and lon/lat, carrying L2 speed through. With identical transforms and reference pose, reproduced stored projection inputs within 1e-5 m after ground projection. Median separation 1.045 m, p95 1.899 m. This is a difference between definitions, not measured position error. A fixed offset cancels in speed, but changes in box height, perspective or occlusion may not.
 

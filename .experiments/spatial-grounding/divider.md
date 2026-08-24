@@ -2,7 +2,7 @@
 
 Inputs and map provenance: [link check](link-check.md), plus the Intersection SRT
 under artifacts/l3/verified and road.jpg (frame near 330 s, 1440 x 810).
-Run divider.py for measurements or divider_video.py for measurements plus
+Run divider.py for measurements or flow_runs.py divider_video for measurements plus
 video with the pybench Python 3.12 environment. CSV files are rewritten;
 use fresh MP4 output names. L2 and the original tracks are not modified.
 

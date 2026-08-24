@@ -1,8 +1,8 @@
 # Offline track classification experiment
 
 Run from .experiments/spatial-grounding with the pybench 3.12 interpreter:
-class_views.py, class_hold.py Intersection, class_hold.py Multi_Road,
-flow_video.py --classes, class_eval.py, verify_flow.py --classes, class_video.py.
+class_runs.py class_views, class_runs.py class_hold Intersection, class_runs.py class_hold Multi_Road,
+flow_runs.py flow_video --classes, class_runs.py class_eval, flow_runs.py verify_flow --classes, class_runs.py class_video.
 Existing bus-flow and L3 inputs required. FFmpeg refuses overwrites.
 
 The original L1 labels are already cumulative confidence votes. class_raw is

@@ -4,7 +4,7 @@ import pandas as pd
 
 from scripts.compare_levels import score
 from video_intelligence.l4 import band_speed
-from video_intelligence.movements import build_movements
+from video_intelligence.analysis.movements import build_movements
 
 
 class Regression(unittest.TestCase):

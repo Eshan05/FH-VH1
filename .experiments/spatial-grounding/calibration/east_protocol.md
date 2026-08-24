@@ -10,7 +10,7 @@ fragments distinct. The midpoint and ends refer to existing covered pavement
 probes, not inferred vehicle entry points, a physical stop line or screen edges.
 
 Separate diagnostic: starting at the original frame, run the existing
-[junction transfer pipeline](junction_transfer.py) through the last available
+[junction transfer pipeline](junction_evidence.py) through the last available
 sample in one tracker session. Do not change settings, join tracks across a
 restart, reuse a label as proof of identity, or fit the map to these tracks.
 Verify the overlap with the saved source frames and positions before claiming

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-from video_intelligence.movements import MOVEMENT_METHODS
-from video_intelligence.queue_methods import QUEUE_METHODS
+from video_intelligence.analysis.movements import MOVEMENT_METHODS
+from video_intelligence.analysis.queue_methods import QUEUE_METHODS
 
 
 class LevelMethods(unittest.TestCase):

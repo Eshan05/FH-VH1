@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from video_intelligence.level_inputs import digest
+from video_intelligence.shared.level_inputs import digest
 
 # The analysis JSON and queue trace gained fields; compare the original products.
 CORE_PRODUCTS = (

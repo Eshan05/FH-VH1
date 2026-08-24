@@ -9,10 +9,10 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from scipy.spatial.distance import cdist
 
-from video_intelligence.level_config import DEFAULT_PROFILE, L4Config
-from video_intelligence.level_inputs import digest, registered_frames, transform_path
-from video_intelligence.queue_methods import QUEUE_METHODS, explain
-from video_intelligence.road_geometry import RoadGeometry
+from video_intelligence.shared.level_config import DEFAULT_PROFILE, L4Config
+from video_intelligence.shared.level_inputs import digest, registered_frames, transform_path
+from video_intelligence.analysis.queue_methods import QUEUE_METHODS, explain
+from video_intelligence.shared.road_geometry import RoadGeometry
 
 
 def match(points, obs, radius):

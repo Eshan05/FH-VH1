@@ -1,8 +1,8 @@
 # Traffic-derived network experiment
 
 Inputs: see ../network.md. Run ../discover.py for CSV and GeoJSON outputs,
-../flow_video.py for those outputs and the 340-345 and 351-356 s replay, and
-../verify_flow.py to check exports. Use the project pybench Python 3.12
+../flow_runs.py flow_video for those outputs and the 340-345 and 351-356 s replay, and
+../flow_runs.py verify_flow to check exports. Use the project pybench Python 3.12
 environment. CSV/GeoJSON are regenerated; use a fresh filename for video.
 
 No divider vertices from the earlier manual network are used. Estimate the

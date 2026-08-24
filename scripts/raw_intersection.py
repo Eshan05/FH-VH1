@@ -8,9 +8,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from video_intelligence.level_config import L4Config
-from video_intelligence.level_inputs import digest
-from video_intelligence.tiled import FastTrack
+from video_intelligence.shared.level_config import L4Config
+from video_intelligence.shared.level_inputs import digest
+from video_intelligence.tracking.tiled import FastTrack
 
 
 def generate(args):

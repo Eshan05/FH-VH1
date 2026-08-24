@@ -13,15 +13,15 @@ extraction if already present. The tested benchmark environment used Python
 ```powershell
 rtk proxy ffmpeg -v error -n -i artifacts/originals/Intersection_Merged.MP4 -map 0:s:0 artifacts/l3/verified/intersection.srt
 $L4 = ".experiments/spatial-grounding/transfer-oblique"
-rtk proxy python -B "$L4/arrival.py"
+rtk proxy python -B "$L4/junction_runs.py arrival"
 rtk proxy python -B "$L4/l4_integrated.py"
 ```
 
 The input is `junction_full.jsonl` (registered tracks), plus the repository's
 geometry and calibration tables. These commands do not require inference or
-Scratch. For video, also run `junction_cache.py` to create registered frames,
+Scratch. For video, also run `junction_runs.py junction_cache` to create registered frames,
 then `l4_replay.py` with FFmpeg on PATH. Use a fresh output location for
-exclusive video writes. Do not rerun `junction_tracks.py` over the frozen
+exclusive video writes. Do not rerun `junction_runs.py junction_tracks` over the frozen
 observations. The camera-specific tests and historical pilots are separate
 from this replay; see the sibling notes for their additional local data.
 

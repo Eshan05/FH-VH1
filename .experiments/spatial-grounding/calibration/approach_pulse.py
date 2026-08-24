@@ -1,4 +1,4 @@
-"""Run the same motorcycle input path as rider_inputs.py on the earlier 10 s clip."""
+"""Run the same motorcycle input path as rider_runs.py rider_inputs on the earlier 10 s clip."""
 from pathlib import Path
 import json
 import os

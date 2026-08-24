@@ -4,10 +4,10 @@ import argparse
 import json
 from pathlib import Path
 
-from .l3_analysis import L3Result, analyze, summary
-from .level_config import DEFAULT_PROFILE, L3Config
-from .level_inputs import digest, kinematics
-from .movements import DEFAULT_MOVEMENT, MOVEMENT_METHODS
+from .analysis.l3_analysis import L3Result, analyze, summary
+from .shared.level_config import DEFAULT_PROFILE, L3Config
+from .shared.level_inputs import digest, kinematics
+from .analysis.movements import DEFAULT_MOVEMENT, MOVEMENT_METHODS
 
 
 def export(
@@ -46,7 +46,7 @@ def render(args: argparse.Namespace):
     result = analyze(data, args.method, config)
     dest.mkdir(parents=True, exist_ok=bool(args.output))
     if args.output:
-        from .l3_video import render_video
+        from .replay.l3_video import render_video
 
         render_video(args, data, result)
     report = export(result, args.kinematics, dest, observations=data)

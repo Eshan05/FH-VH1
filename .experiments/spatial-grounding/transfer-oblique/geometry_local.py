@@ -3,7 +3,7 @@ import sys,json,cv2,numpy as np
 from types import SimpleNamespace
 out=Path(__file__).resolve().parent
 sys.path.insert(0,str(out.parent/"calibration"))
-from network_bounded import QueueStream,TO_EN,transform,table,pd
+from network_queues import QueueStream, TO_EN, transform, table, pd
 from approach_views import T,S
 # Image coordinates within the frame-zero 640 crop. Cut at the roof and the median nose.
 quad=np.float32([[294,339],[336,339],[382,260],[349,260]])

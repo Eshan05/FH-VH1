@@ -1,6 +1,6 @@
 # Two independent pilots, not production changes
 
-From FH-VH1, benchmark Python 3.12: road_cache.py uses the existing registrations at stride six; raw_panel.py produces grids for extra.json (raw body picks before pilot predictions). zoom.py writes exclusive zoom.jsonl. Run occupancy.py separately without options, with --persistent and with --robust. Run pilot.py and pilot.py --robust for the two exclusive video outputs and pilot.csv. No detector outputs enter occupancy.
+From FH-VH1, benchmark Python 3.12: survey_runs.py road_cache uses the existing registrations at stride six; survey_runs.py raw_panel produces grids for extra.json (raw body picks before pilot predictions). survey_runs.py zoom writes exclusive zoom.jsonl. Run occupancy.py separately without options, with --persistent and with --robust. Run transfer_trials.py pilot and transfer_trials.py pilot --robust for the two exclusive video outputs and pilot.csv. No detector outputs enter occupancy.
 
 M: one geometry-selected crop per sample for 252 samples around 12 instants. Far projected strip targeted at 48 px; actual crop 293-294 px resized to 1280. This tests a single high magnification, not a multi-tile fusion system. Original 27/74 native vs 11/74 zoom; extra 14/36 vs 3/36. I extra native 24/25. Incomplete centre marks, not identity or precision labels. No zoom on I. 
 

@@ -82,45 +82,45 @@ At frame 618 the same box was reported as car (0.521) and van (0.466). The blue 
 The saved outputs are the evidence. This experiment depends on the local video, offline EDNet TensorRT engine, artifacts/pybench/trtIntersection120/summary.json, existing [road](../road-flow/README.md) and [approach](../approach-flow/README.md) data, and the saved manual review CSVs. The tests read these fixtures without rerunning the detector. From [calibration](../calibration/):
 
 ~~~powershell
-rtk proxy ../../../artifacts/pybench/env-3.12/Scripts/python.exe -u -m unittest check_approach check_road_flow check_junction
+rtk proxy ../../../artifacts/pybench/env-3.12/Scripts/python.exe -u -m unittest check_traffic
 ~~~
 
 For a fresh build use the same command prefix through -u with each line below in its own process. Use an empty experiment output destination in a separate working copy; some collectors and encoders refuse to overwrite evidence. Do not combine collection and replay, or detector and comparison processes.
 
 ~~~text
-junction_views.py
-junction_views.py --survey
-junction_paths.py
-junction_motion.py
-junction_gates.py
-junction_verify.py
-junction_patch.py
-junction_transfer.py --collect --panels
-junction_transfer.py --replay
-junction_transfer.py --stress --collect --panels
-junction_transfer.py --stress --replay
-junction_transfer.py --returns --collect
-junction_transfer.py --returns --replay
-junction_checks.py
-junction_routes.py
-junction_routes.py --stress
-junction_review.py
-junction_review.py --returns
-junction_novel.py
-junction_checks.py --opening
-junction_map.py
-junction_boxes.py
-junction_compare.py
-junction_exit.py --video
-junction_holes.py --inspect --detect --score
-junction_holes.py --extra --inspect --detect --score
-junction_audit.py
-junction_audit.py --diagnostics
-junction_audit.py --video
+junction_geometry.py junction_views
+junction_geometry.py junction_views --survey
+junction_geometry.py junction_paths
+junction_geometry.py junction_motion
+junction_geometry.py junction_gates
+junction_trials.py junction_verify
+junction_geometry.py junction_patch
+junction_evidence.py junction_transfer --collect --panels
+junction_evidence.py junction_transfer --replay
+junction_evidence.py junction_transfer --stress --collect --panels
+junction_evidence.py junction_transfer --stress --replay
+junction_evidence.py junction_transfer --returns --collect
+junction_evidence.py junction_transfer --returns --replay
+junction_evidence.py junction_checks
+junction_evidence.py junction_routes
+junction_evidence.py junction_routes --stress
+junction_trials.py junction_review
+junction_trials.py junction_review --returns
+junction_evidence.py junction_novel
+junction_evidence.py junction_checks --opening
+junction_geometry.py junction_map
+junction_evidence.py junction_boxes
+junction_evidence.py junction_compare
+junction_films.py junction_exit --video
+junction_evidence.py junction_holes --inspect --detect --score
+junction_evidence.py junction_holes --extra --inspect --detect --score
+junction_trials.py junction_audit
+junction_trials.py junction_audit --diagnostics
+junction_trials.py junction_audit --video
 junction_video.py
-junction_right.py
-junction_transfer_video.py
-junction_box_video.py
+junction_films.py junction_right
+junction_films.py junction_transfer_video
+junction_films.py junction_box_video
 ~~~
 
 The companion CSVs map video segments to source frames. The short presentation excerpt, run from this directory after making the full videos:

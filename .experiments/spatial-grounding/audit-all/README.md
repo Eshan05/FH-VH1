@@ -5,7 +5,7 @@ Read-only evaluation of L3 approach30 and the experimental rider-flow L4 outputs
 10190 and 10580. review.mp4 shows L4 centres at left and selected L3 boxes
 for active L4 IDs at right. highlights.jpg is a three-frame overview.
 
-Run frames.py, rare.py, audit.py and video.py from this folder using the project
+Run audit_runs.py frames, audit_runs.py rare, audit_runs.py audit and audit_runs.py video from this folder using the project
 pybench 3.12 interpreter. FFmpeg refuses to replace review.mp4. marks.json
 records rough visual clicks, not a census: the first and last point use stacked
 896x504 images, middle uses 1280x720. checks.csv uses nearest centres, so

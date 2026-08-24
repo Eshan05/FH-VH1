@@ -50,9 +50,9 @@ All three aligned hypotheses agree with the old eight manually checked through v
 
 From this directory, use ../../../artifacts/pybench/env-3.12/Scripts/python.exe (tested Python 3.12.13, OpenCV 5.0.0, NumPy 2.5.2, pandas 3.0.5, SciPy 1.18.1) and FFmpeg. This is an offline experiment with project-local ignored inputs, not a clean-checkout release. Existing clips and SRTs, baner.osm, links.csv, class-flow output, GeoTrax frame transforms, checks.csv, lens.csv and the approach30 fleet inputs from [earlier experiments](README.md) are required. Keep the manual check CSVs, road_extension.json and terrain.json for this exact comparison.
 
-1. road_points.py uses the OSM network and SRTs. Only for a terrain refresh: `rtk proxy uv run --no-project --python 3.12 --with rasterio==1.4.4 python terrain.py`. Reads small COG windows with bilinear interpolation at pixel centres and queries two Open Topo Data datasets. Inputs and exact endpoints are captured in terrain.json.
-2. elevation_check.py checks the raw hypotheses. rotation.py caches matched pairs and skips existing files. angle_check.py evaluates overlap. gravity.py is an optional diagnostic. transfer.py, transfer_sensitivity.py and road_replay.py make the numeric outputs and GeoJSON.
-3. elevation_video.py and geo_video.py require fresh MP4 paths (refuse overwrite). check_elevation.py runs the offline regression checks. The map preview uses synchronized two-second trails; its orientation is camera-relative, not north-up.
+1. terrain_fit.py road_points uses the OSM network and SRTs. Only for a terrain refresh: `rtk proxy uv run --no-project --python 3.12 --with rasterio==1.4.4 python optics_runs.py terrain`. Reads small COG windows with bilinear interpolation at pixel centres and queries two Open Topo Data datasets. Inputs and exact endpoints are captured in terrain.json.
+2. elevation_check.py checks the raw hypotheses. camera_fit.py rotation caches matched pairs and skips existing files. camera_fit.py angle_check evaluates overlap. optics_runs.py gravity is an optional diagnostic. transfer.py, optics_runs.py transfer_sensitivity and road_runs.py road_replay make the numeric outputs and GeoJSON.
+3. elevation_video.py and projection_films.py geo_video require fresh MP4 paths (refuse overwrite). check_elevation.py runs the offline regression checks. The map preview uses synchronized two-second trails; its orientation is camera-relative, not north-up.
 
 ## Data references
 

@@ -2,6 +2,15 @@
 
 Run at repo root in the project Python 3.12 environment. Use fresh output folders.
 
+The level, pipeline and dashboard entry points stay at the root of
+`video_intelligence/`. For a new method, start in the package that owns it:
+
+- `tracking/`: tiled detection capture, association, motorcycle linking and labels.
+- `analysis/`: L3 crossings and movements, L4 journeys and queue rules.
+- `replay/`: L3 video, L4 exports, media encoding and crop evidence.
+- `shared/`: profile loading, level inputs and road geometry. Profile JSON
+  remains alongside the entry points so existing command paths still work.
+
 ## One tracking pass for L3 and L4
 
 Use the original recording with its untrimmed DJI SRT, the ROI file, and

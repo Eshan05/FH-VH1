@@ -8,7 +8,7 @@ from zipfile import ZipFile
 from scripts.package_levels import package, shared_inputs
 from video_intelligence.l3_dashboard import ASSETS
 from video_intelligence.l4_dashboard import ASSETS as NETWORK_ASSETS
-from video_intelligence.level_config import DEFAULT_PROFILE
+from video_intelligence.shared.level_config import DEFAULT_PROFILE
 
 
 class ArchiveTests(unittest.TestCase):
@@ -18,6 +18,13 @@ class ArchiveTests(unittest.TestCase):
             package(output)
             with ZipFile(output) as archive:
                 hashes = json.loads(archive.read("replay-manifest.json"))
+                for module in (
+                    "tracking/tiled",
+                    "analysis/queue_methods",
+                    "replay/replay_media",
+                    "shared/level_config",
+                ):
+                    self.assertIn(f"video_intelligence/{module}.py", hashes)
                 for runner in ("measure", "tiles", "multi_trt", "reuse", "check_reuse"):
                     self.assertIn(f".experiments/pybench/{runner}.py", hashes)
                 self.assertIn(".experiments/ednet-tensorrt-cpp/benchmark.py", hashes)

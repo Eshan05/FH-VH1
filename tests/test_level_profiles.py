@@ -10,10 +10,10 @@ import pandas as pd
 
 from scripts.compare_levels import compare
 from video_intelligence.l4 import run
-from video_intelligence.level_config import DEFAULT_PROFILE, L4Config
-from video_intelligence.level_inputs import registered_frames
-from video_intelligence.queue_methods import QUEUE_METHODS, QueueMethod
-from video_intelligence.road_geometry import RoadGeometry
+from video_intelligence.shared.level_config import DEFAULT_PROFILE, L4Config
+from video_intelligence.shared.level_inputs import registered_frames
+from video_intelligence.analysis.queue_methods import QUEUE_METHODS, QueueMethod
+from video_intelligence.shared.road_geometry import RoadGeometry
 
 
 class ProfileTests(unittest.TestCase):

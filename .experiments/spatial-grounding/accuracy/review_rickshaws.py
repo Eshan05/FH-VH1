@@ -13,9 +13,9 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from video_intelligence.level_config import L4Config
-from video_intelligence.level_inputs import digest
-from video_intelligence.tiled import Capture
+from video_intelligence.shared.level_config import L4Config
+from video_intelligence.shared.level_inputs import digest
+from video_intelligence.tracking.tiled import Capture
 
 # Editorial crops only. Neither association nor presentation loads this file.
 VIEWS = (

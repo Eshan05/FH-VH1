@@ -40,7 +40,7 @@ Only one bus, one truck and one positive van identity. Some extras are competing
 From FH-VH1, use the existing pybench 3.12 environment and the existing local calibration, frozen inputs, EDNet engine and FFmpeg. A project-local TrackEval 1.3.0 is in vendor. Its optional BURST segmentation dependency is not needed. Under .experiments/spatial-grounding/accuracy:
 
 1. reference.py renders the hand labels. collect.py and then collect.py --replay are for a fresh run directory only. The saved run already contains detector arrays, registration, FastTrack and rider replay.
-2. score.py, diagnose.py and spatial.py read that cache. Use the named CSV links above. The older trackertracking.csv and trackermotion.csv were superseded by the explicitly named exports.
-3. film.py and crossing.py render the review videos; both refuse to overwrite an existing film. Held frames are for inspection only. Source identifiers, not replay duration, determine all measurements.
+2. score.py, reference_runs.py diagnose and spatial.py read that cache. Use the named CSV links above. The older trackertracking.csv and trackermotion.csv were superseded by the explicitly named exports.
+3. reference_runs.py film and reference_runs.py crossing render the review videos; both refuse to overwrite an existing film. Held frames are for inspection only. Source identifiers, not replay duration, determine all measurements.
 
 Next: independently label longer contiguous tracks across the two gates and positive queues from a different recording, with an external distance/time reference. Do not tune on these pilot labels and reuse them as a blind test.

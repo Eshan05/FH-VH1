@@ -11,10 +11,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .l3_analysis import SPEED_EDGES, L3Result, analyze
-from .level_config import DEFAULT_PROFILE, L3Config
-from .level_inputs import digest, kinematics
-from .movements import DEFAULT_MOVEMENT, MOVEMENT_METHODS
+from .analysis.l3_analysis import SPEED_EDGES, L3Result, analyze
+from .shared.level_config import DEFAULT_PROFILE, L3Config
+from .shared.level_inputs import digest, kinematics
+from .analysis.movements import DEFAULT_MOVEMENT, MOVEMENT_METHODS
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "dashboard/l3"
 ASSETS = ("index.html", "app.js", "styles.css")

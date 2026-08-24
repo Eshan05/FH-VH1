@@ -13,10 +13,10 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from .l4_analysis import QueueAxis
-from .level_config import DEFAULT_PROFILE, L4Config
-from .level_inputs import digest
-from .road_geometry import RoadGeometry
+from .analysis.l4_analysis import QueueAxis
+from .shared.level_config import DEFAULT_PROFILE, L4Config
+from .shared.level_inputs import digest
+from .shared.road_geometry import RoadGeometry
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "dashboard/l4"
 ASSETS = ("model.js", "scene.js", "panels.js", "app.js", "styles.css")
@@ -401,7 +401,7 @@ def write_data(out, data):
 
 
 def build(run, dest, *, video=None, frames=None, hashes=None, profile=DEFAULT_PROFILE):
-    from .replay_media import encode
+    from .replay.replay_media import encode
 
     if dest.exists():
         raise FileExistsError(f"Choose a new output directory: {dest}")

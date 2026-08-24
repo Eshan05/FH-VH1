@@ -1,7 +1,7 @@
 # Relative size trial
 
-From the project pybench 3.12 interpreter run restore.py, measure.py,
-verify.py, then video.py (FFmpeg refuses overwrites). Inputs are local L3,
+From the project pybench 3.12 interpreter run size_runs.py restore, size_runs.py measure,
+size_runs.py verify, then size_runs.py video (FFmpeg refuses overwrites). Inputs are local L3,
 class-flow, detector replay caches and the original Intersection video.
 The adapter selects the sample. No track IDs, lane coordinates or manual
 reference labels feed the sizing rules.

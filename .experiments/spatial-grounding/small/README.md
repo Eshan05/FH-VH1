@@ -1,8 +1,8 @@
 # Motorcycle replay
 
 Run from .experiments/spatial-grounding with the pybench 3.12 environment:
-small_replay.py (cached TensorRT crops), small_check.py (scale comparison),
-small_control.py (local FastTrack control), small_link.py (motion links and video;
+small_runs.py small_replay (cached TensorRT crops), small_runs.py small_check (scale comparison),
+small_runs.py small_control (local FastTrack control), small_runs.py small_link (motion links and video;
 FFmpeg refuses to overwrite). Two 25-frame sequences at stride 6. Positions are
 original image pixels. Manual points come from margin-flow/positions.csv.
 

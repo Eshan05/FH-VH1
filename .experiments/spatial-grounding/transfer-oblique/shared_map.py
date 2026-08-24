@@ -19,9 +19,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from video_intelligence.level_config import DEFAULT_PROFILE, L4Config
-from video_intelligence.level_inputs import digest
-from video_intelligence.road_geometry import RoadGeometry, transform
+from video_intelligence.shared.level_config import DEFAULT_PROFILE, L4Config
+from video_intelligence.shared.level_inputs import digest
+from video_intelligence.shared.road_geometry import RoadGeometry, transform
 
 
 WIDTH, HEIGHT = 1920, 1080

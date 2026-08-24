@@ -1,11 +1,11 @@
 # L4 motorcycle replacement, Intersection 330-360 s
 
 Use the project pybench 3.12 Python from .experiments/spatial-grounding.
-Run rider_inputs.py (GPU; caches merged 4K motorcycle centres in rider-cache,
-first 25 frames from tracking/merge/Intersection330), flow_video.py --riders,
-verify_flow.py --riders, rider_eval.py and rider_video.py. Videos refuse
+Run rider_runs.py rider_inputs (GPU; caches merged 4K motorcycle centres in rider-cache,
+first 25 frames from tracking/merge/Intersection330), flow_runs.py flow_video --riders,
+flow_runs.py verify_flow --riders, rider_runs.py rider_eval and rider_runs.py rider_video. Videos refuse
 overwrite. Requires existing margin-flow baseline, small/ crops, L3 inputs
-and matching paint-strip.png. gate_review.py generates gate-all.jpg.
+and matching paint-strip.png. flow_runs.py gate_review generates gate-all.jpg.
 
 The original L3 motion estimates define the same map in both runs. Only
 motorcycles are replaced after geometry fitting. Association uses 4K points,

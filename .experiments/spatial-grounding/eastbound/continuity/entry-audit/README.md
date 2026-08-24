@@ -22,7 +22,7 @@ gaps and ended early (10368). The end of the clip is not an exit.
 ## Scope and method
 
 The section is NW-E at rectified x=234, between y=113.31 and y=208.31
-([section definition](../../../calibration/east_approach.py)). I inspected
+([section definition](../../../calibration/east_routes.py)). I inspected
 all 347 unlabelled [review images](../inspection/) from 9890 through 11966
 in order, with gate ticks, plus a strip through the gate. I noted approximate
 crossings and visual cues before comparing to track coordinates. The
@@ -40,9 +40,9 @@ visual count, not an exhaustive ground truth for the road, a success rate
 for all traffic, or proof of continuous identity. In particular 10353 and
 10387 have only seven and four samples respectively under those IDs.
 
-The [entry rule](../../../calibration/east_span.py) requires the same ID on
+The [entry rule](../../../calibration/east_routes.py) requires the same ID on
 two consecutive sampled images straddling the section, both within its
-width and moving forward. The [check](../../../calibration/east_entry_check.py)
+width and moving forward. The [check](../../../calibration/east_runs.py) (`east_entry_check`)
 compares the manual matches with this list and prints counts by default.
 Run with the project's pybench 3.12 Python from calibration. The optional
 --report and --film flags write fresh outputs only. The film shows one

@@ -1,9 +1,9 @@
 # Baner Road: paint refinement
 
 Offline experiment on the NW eastbound approach only. From the parent directory, run
-`python discover.py --paint`, then `python check_paint.py` with the project bench environment.
-The baseline is the sibling flow/tracks.csv. Video producers are flow_video.py --paint
-and paint_video.py; both refuse to overwrite existing videos. Run verify_flow.py --paint
+`python discover.py --paint`, then `python marking_runs.py check_paint` with the project bench environment.
+The baseline is the sibling flow/tracks.csv. Video producers are flow_runs.py flow_video --paint
+and marking_runs.py paint_video; both refuse to overwrite existing videos. Run flow_runs.py verify_flow --paint
 with network.mp4 present.
 
 The cached paint-strip.png is specific to this clip, stabilisation and inferred axis.

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from video_intelligence.l3 import analyze
-from video_intelligence.level_inputs import kinematics, registered
+from video_intelligence.shared.level_inputs import kinematics, registered
 
 
 class InputTests(unittest.TestCase):

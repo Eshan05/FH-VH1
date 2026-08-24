@@ -133,16 +133,16 @@ with this experiment. The JPGs named road-*.jpg are early development
 previews, not the final joined strokes in the MP4. coverage.interrupted.bin
 is an unusable interrupted write, not an input.
 
-- Baseline inputs: playback_checks.py clock, coverage, held (separate
-  commands); playback_probes.py inspect, then compare with marks.csv.
-- Control: playback.py. Visual anchor: playback_roofs.py sheet, flow,
-  challenge, patches, masked (separate commands); playback_anchor.py then
-  playback_anchor.py --arc. The inspection marks are only for evaluation.
-- Movies: playback.py --stable, playback_queues.py, playback_cases.py,
-  playback_compare.py. The comparison is cropped, same-time playback of
-  the two saved movies. Offsets are listed in playback_compare.py.
-- Stats: playback_metrics.py (exact control), playback_metrics.py stable.
-  Read-only verification: playback_metrics.py --verify; decoded all 9,927
+- Baseline inputs: playback_review.py playback_checks clock, coverage, held (separate
+  commands); playback_runs.py playback_probes inspect, then compare with marks.csv.
+- Control: playback_review.py playback. Visual anchor: playback_review.py playback_roofs sheet, flow,
+  challenge, patches, masked (separate commands); playback_runs.py playback_anchor then
+  playback_runs.py playback_anchor --arc. The inspection marks are only for evaluation.
+- Movies: playback_review.py playback --stable, playback_review.py playback_queues, playback_review.py playback_cases,
+  playback_review.py playback_compare. The comparison is cropped, same-time playback of
+  the two saved movies. Offsets are listed in playback_review.py playback_compare.
+- Stats: playback_runs.py playback_metrics (exact control), playback_runs.py playback_metrics stable.
+  Read-only verification: playback_runs.py playback_metrics --verify; decoded all 9,927
   frames in the five films and compared 36 matched regions at the start,
   middle and end of the cuts. All 85 read-only checks passed:
-  `-m unittest check_playback check_continuity check_east check_junction check_approach check_road_flow check_elevation`.
+  `-m unittest check_traffic check_elevation`.

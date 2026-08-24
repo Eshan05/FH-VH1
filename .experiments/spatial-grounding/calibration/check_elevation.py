@@ -3,7 +3,7 @@ from collections import Counter
 import json
 import unittest
 from register import features,link_geometry,dividers,pair,side,root,H,en
-from road_points import stations
+from terrain_fit import stations
 from elevation_check import data,stations as source,altitude,ground,local_map,pose,f_raw
 from transfer import road_h,by_arm,arms,f,transform,np,pd
 from scene import cv2

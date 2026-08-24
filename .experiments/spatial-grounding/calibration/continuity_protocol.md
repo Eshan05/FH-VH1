@@ -12,7 +12,7 @@ assign a lane under occlusion or report speed from the assumed metric scale.
 * The [original report](../eastbound/README.md) includes a car with two labels
   on the very same box, and several riders with nearby, non-identical boxes.
   First rerun the unchanged FastTrack input. Only after reproducing all raw
-  rows, apply the previously isolated [one-geometry rule](junction_boxes.py).
+  rows, apply the previously isolated [one-geometry rule](junction_evidence.py).
   Check every crossing against the original, not just counts. IDs can change.
 * [StrongSORT](https://arxiv.org/abs/2202.13514) separates missing associations
   from missing detections. [ByteTrack](https://arxiv.org/abs/2110.06864)
@@ -151,7 +151,7 @@ omit that veto on these controls. Do not use identity labels in the filter.
 Guarded linking changes which identity is present; it does not fill a gap.
 On **every ID crossing the left survey section**, first test holes one to
 five samples long. Use the original video at its native clock and the existing
-[flow](junction_motion.py) and [two-sided gap checks](junction_holes.py).
+[flow](junction_geometry.py) and [two-sided gap checks](junction_evidence.py).
 Test on one midpoint hole per eligible longest continuous piece (cycle through
 lengths 1 to 5) and on the closest wrong successor of the same size family.
 Score displacement on the hidden observations. Cached proposals must be
@@ -217,7 +217,7 @@ Four three-wheelers on the separate windows were missing even at the seed,
 although all twelve marked positions have a real cached four- or three-wheel
 body proposal (the highest class flips). Compare the existing
 [three-observation method](../motion_rule.py) and
-[isolated supplements](approach_context.py) on the same frames. No labels
+[isolated supplements](approach_routes.py) on the same frames. No labels
 are used for generating candidates. Do not recycle any proposal under an
 existing trajectory; report genuine support by time, not just at the seed.
 Since the other clips identified this problem, they are diagnostic for this

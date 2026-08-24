@@ -1,6 +1,6 @@
 # Occupancy stress tests
 
-Run opening.py, tail_raw.py, restart.py and restart_video.py from repository root with benchmark Python. Existing M/I registered caches unchanged. Opening frames 0:2820:6 newly registered; maximum per-frame median residual 0.265 px. Labels in tail_labels.json use raw normalized strips (tail towards bottom); keys are frame/30. Exploratory same-camera evidence, not a blind generalization test.
+Run intersection_runs.py opening, survey_runs.py tail_raw, transfer_trials.py restart and comparison_films.py restart_video from repository root with benchmark Python. Existing M/I registered caches unchanged. Opening frames 0:2820:6 newly registered; maximum per-frame median residual 0.265 px. Labels in tail_labels.json use raw normalized strips (tail towards bottom); keys are frame/30. Exploratory same-camera evidence, not a blind generalization test.
 
 M visible upstream boundary within the marked interval at four of five non-censored instants. Key 185 estimated 11 vs 8-10 of 16 cells. Three later intervals hit the image boundary and are not proof of full length. Intersection upstream traffic too ambiguous for this manual test. O possible residual release only: already advancing at start. Fresh model emits 0/180 at keys 12-48, 30/100 at 48-68 and 82/130 in passing traffic at 68-94. Neither confirmed event clears before EOF. No clearance time claimed.
 

@@ -11,11 +11,12 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from video_intelligence import l4_dashboard, pipeline, replay_media
-from video_intelligence.level_config import L4Config
-from video_intelligence.level_inputs import digest
-from video_intelligence.replay_crops import with_crops
-from video_intelligence.tiled import Capture
+from video_intelligence import l4_dashboard, pipeline
+from video_intelligence.replay import replay_media
+from video_intelligence.shared.level_config import L4Config
+from video_intelligence.shared.level_inputs import digest
+from video_intelligence.replay.replay_crops import with_crops
+from video_intelligence.tracking.tiled import Capture
 
 
 def make_run(root, moving=True):

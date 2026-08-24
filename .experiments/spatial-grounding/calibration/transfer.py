@@ -1,5 +1,5 @@
 """Test transferring scale from the junction to the oblique view, with no fitting to the test points."""
-from angle_check import load_points,solve,second_pose
+from camera_fit import load_points, solve, second_pose
 from elevation_check import (altitude,ground,map_pose,second_errors,residuals,controls,
     np,pd,root,pose,least_squares,arms,raw_marks,sat_ref,transform,local_map,cars)
 

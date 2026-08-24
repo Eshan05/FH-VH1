@@ -1,7 +1,7 @@
 # Offline ID repair
 
-Run gap_frames.py, gap_inputs.py, gap_eval.py, gap_stress.py, gap_view.py,
-gap_video.py from .experiments/spatial-grounding with the pybench 3.12
+Run gap_runs.py gap_frames, gap_runs.py gap_inputs, gap_runs.py gap_eval, gap_runs.py gap_stress, gap_runs.py gap_view,
+gap_runs.py gap_video from .experiments/spatial-grounding with the pybench 3.12
 interpreter. Requires the previous hold outputs, local merge caches and video.
 FFmpeg refuses to replace existing videos. All outputs are experimental.
 

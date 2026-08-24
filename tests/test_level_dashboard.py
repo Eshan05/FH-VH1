@@ -14,8 +14,8 @@ import numpy as np
 import pandas as pd
 
 from video_intelligence import l3, l3_dashboard
-from video_intelligence.level_config import DEFAULT_PROFILE, L3Config
-from video_intelligence.movements import MOVEMENT_METHODS
+from video_intelligence.shared.level_config import DEFAULT_PROFILE, L3Config
+from video_intelligence.analysis.movements import MOVEMENT_METHODS
 
 
 def invoke(module, *args):

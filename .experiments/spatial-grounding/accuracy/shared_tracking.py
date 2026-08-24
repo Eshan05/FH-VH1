@@ -13,9 +13,10 @@ from approach_views import S, T, transform
 from extension import extra
 from reference import picks, sets
 
-from video_intelligence import pipeline, tiled
-from video_intelligence.level_config import L4Config
-from video_intelligence.level_inputs import digest
+from video_intelligence import pipeline
+from video_intelligence.tracking import tiled
+from video_intelligence.shared.level_config import L4Config
+from video_intelligence.shared.level_inputs import digest
 
 
 def samples():

@@ -1,9 +1,9 @@
 # Roadside experiment
 
 From .experiments/spatial-grounding with the project bench Python:
-discover.py --margin, check_paint.py, margin_review.py, margin_video.py,
-flow_video.py --margin, verify_flow.py --margin. Videos refuse to overwrite.
-Uses the same clip-specific cached paint strip as paint-flow. inspect_edges.py
+discover.py --margin, marking_runs.py check_paint, marking_runs.py margin_review, marking_runs.py margin_video,
+flow_runs.py flow_video --margin, flow_runs.py verify_flow --margin. Videos refuse to overwrite.
+Uses the same clip-specific cached paint strip as paint-flow. marking_runs.py inspect_edges
 generated cross.png for review of the unmarked road sections.
 
 Bright ridges near one lane width beyond the dashed line vote per 40-unit

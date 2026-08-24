@@ -16,10 +16,10 @@ import pandas as pd
 from scripts.check_level_replay import check as check_replay
 from scripts.visual_queue_check import check
 from video_intelligence import l4, pipeline
-from video_intelligence.level_config import L4Config
-from video_intelligence.level_inputs import digest, registered_samples
-from video_intelligence.motorcycles import link
-from video_intelligence.tiled import Capture, Registration
+from video_intelligence.shared.level_config import L4Config
+from video_intelligence.shared.level_inputs import digest, registered_samples
+from video_intelligence.tracking.motorcycles import link
+from video_intelligence.tracking.tiled import Capture, Registration
 
 
 class MotorcycleTests(unittest.TestCase):

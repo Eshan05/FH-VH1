@@ -110,7 +110,7 @@ windows two pairs disagree in identity and ten lack a match.
 
 ## Why the changes were separated
 
-1. [Box replay](../../calibration/continuity_boxes.py) first reproduced
+1. [Box replay](../../calibration/continuity_base.py) first reproduced
    46,451 raw FastTrack updates, then excluded 6,977 alternative labels
    attached to 6,647 identical four-wheel boxes. The rider trial uses
    separate observations. This is not a general suppression by proximity.
@@ -310,21 +310,21 @@ experiment directory for a changed protocol.
    (flow retile), optical, stop and arrival produce the inputs for final.
    Run overlap before reviewed. Then neighbours, packs, dwell, departure,
    reobserve (flow retile) and traffic. Script names are lowercase.
-4. From traffic/, continuity_views.py flow crops records motion and the
-   four rotated views. Run continuity_votes.py then continuity_result.py.
+4. From traffic/, continuity_evidence.py continuity_views flow crops records motion and the
+   four rotated views. Run continuity_visuals.py continuity_votes then continuity_evidence.py continuity_result.
    The latter checks the effective positions and crossing geometry.
 5. Map, road overview and cases default to the earlier reviewed result.
-   Run each with --result for the current revision. For continuity_stories.py
-   and continuity_film.py pass result as the positional argument.
-6. [Body measurements](../../calibration/continuity_bodies.py): separate
+   Run each with --result for the current revision. For continuity_visuals.py continuity_stories
+   and continuity_render.py continuity_film pass result as the positional argument.
+6. [Body measurements](../../calibration/continuity_physical.py): separate
    invocations of inspect, boxes, observe, report. Keep the manual marks
-   as evaluation inputs only. [Texture comparison](../../calibration/continuity_texture.py):
-   controls, collect, adaptive. [Distributed motion](../../calibration/continuity_support.py):
-   collect, export. [Lane film](../../calibration/continuity_queues.py):
+   as evaluation inputs only. [Texture comparison](../../calibration/continuity_physical.py):
+   controls, collect, adaptive. [Distributed motion](../../calibration/continuity_physical.py):
+   collect, export. [Lane film](../../calibration/continuity_physical.py):
    --preview, then no argument. The highlights use zero-based frame ranges
    [79,107) of road, [346,385) of cases and [324,345) of queues, with a
    12-frame final hold. The sign film is the cases excerpt alone.
-7. [Read-only checks](../../calibration/check_continuity.py) from calibration:
-   `-m unittest check_continuity check_east check_junction check_approach check_road_flow check_elevation`.
+7. [Read-only checks](../../calibration/check_traffic.py) from calibration:
+   `-m unittest check_traffic check_elevation`.
    These cover the retained measurements, map geometry and video decoding;
    they do not re-run the detector or certify physical accuracy.

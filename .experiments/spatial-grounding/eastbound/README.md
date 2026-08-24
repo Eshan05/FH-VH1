@@ -110,14 +110,14 @@ offline assets. Each invocation uses the prefix
 `rtk proxy ../../../artifacts/pybench/env-3.12/Scripts/python.exe -u`.
 The expensive collection has already run. Do not rerun over existing outputs.
 
-1. Original approach: `east_approach.py`, then `east_video.py`.
-2. Single-session extension: `east_replay.py collect`, then in a fresh process
-   `east_replay.py project`. The detector cache and alignments are in [continuous](continuous/).
-3. `east_span.py`, `east_extent.py`, `east_entries.py --tables`, `east_entries.py`,
-   `east_review.py`.
-4. Secondary diagnostic, in order: `east_gap.py inspect`, `east_gap.py detect`,
-   `east_gap.py score`, `east_evidence.py`, `east_follow.py`.
-5. Read-only checks: `-m unittest check_east check_junction check_approach check_road_flow check_elevation`.
+1. Original approach: `east_routes.py east_approach`, then `east_routes.py east_video`.
+2. Single-session extension: `east_routes.py east_replay collect`, then in a fresh process
+   `east_routes.py east_replay project`. The detector cache and alignments are in [continuous](continuous/).
+3. `east_routes.py east_span`, `east_routes.py east_extent`, `east_routes.py east_entries --tables`, `east_routes.py east_entries`,
+   `east_runs.py east_review`.
+4. Secondary diagnostic, in order: `east_routes.py east_gap inspect`, `east_routes.py east_gap detect`,
+   `east_routes.py east_gap score`, `east_routes.py east_evidence`, `east_runs.py east_follow`.
+5. Read-only checks: `-m unittest check_traffic check_elevation`.
 
 These are local offline experiments on one camera. No production tracking,
 calibration, data-set or release changes.

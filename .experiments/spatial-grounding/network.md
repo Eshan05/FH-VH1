@@ -1,6 +1,6 @@
 # Baner Road local network prototype
 
-Run network.py (exports) or network_video.py (exports and 10-second video)
+Run network.py (exports) or flow_runs.py network_video (exports and 10-second video)
 with artifacts/pybench/env-3.12/Scripts/python.exe. Requires the 330-360s L3
 run, original Intersection MP4, verified intersection.srt, and the original
 Geo-trax transforms named in network.py. CSV/GeoJSON outputs are overwritten;

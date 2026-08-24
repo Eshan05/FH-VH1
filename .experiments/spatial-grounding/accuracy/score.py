@@ -53,7 +53,7 @@ def pairs(sim,limit=.5):
 
 def l4_boxes(pred):
     # Recover original observation boxes by exact centre, never by a manual pick.
-    from junction_transfer import alignment
+    from junction_evidence import alignment
     from approach_views import S,T,transform
     mats=alignment(run)
     result={}

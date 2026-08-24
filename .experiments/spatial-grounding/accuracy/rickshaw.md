@@ -88,7 +88,7 @@ against temporal evidence. [OC-SORT](https://arxiv.org/abs/2203.14360)
 motivated inspecting reacquisitions against actual observations. This is
 the project's own offline linker, not an implementation of those methods.
 
-The [association registry](../../../video_intelligence/tracking_methods.py)
+The [association registry](../../../video_intelligence/tracking/tracking_methods.py)
 starts with the same motorcycle paths as linked. Reject new duplicate
 proposals; allow a whole existing ID, not an arbitrary part of it, to
 anchor a path. Require five observations, at least two scores >= 0.35,
@@ -98,7 +98,7 @@ stale assignment can be repaired only inside a fully observed path with two
 consecutive neighbours on either side and no close pair on its old ID.
 
 Viewpoint matters for vehicle recognition (see
-[BoxCars](https://arxiv.org/abs/1703.00686)). The [display policy](../../../video_intelligence/vehicle_labels.py)
+[BoxCars](https://arxiv.org/abs/1703.00686)). The [display policy](../../../video_intelligence/tracking/vehicle_labels.py)
 uses the smaller singular value of the local image-to-road Jacobian times
 the raw box diagonal. This is a size **proxy**, not a 3D reconstruction.
 Exclude clipped boxes. With five clean samples and two strong detections,
