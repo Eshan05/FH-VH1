@@ -36,6 +36,8 @@ below remains a historical baseline, not another detector for the shared run.
 
 [Inspect a movement, replay a crossing or reproduce the labelled checks](docs/movement_replay.md)
 
+[L1 and L2 experiment catalogue and replay commands](.experiments/l1-l2/README.md)
+
 [Rickshaw tracking and classification study](.experiments/spatial-grounding/accuracy/rickshaw.md)
 
 See the [integrated map and evaluation](.experiments/spatial-grounding/transfer-oblique/integrated/README.md).

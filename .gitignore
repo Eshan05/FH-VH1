@@ -23,6 +23,9 @@ artifacts/
 runs/
 # Keep local runs and dependencies private, not the FH-VH1 research source.
 /.experiments/**
+!/.experiments/l1-l2/
+!/.experiments/l1-l2/*.py
+!/.experiments/l1-l2/README.md
 !/.experiments/pybench/
 !/.experiments/pybench/*.py
 !/.experiments/pybench/README.md
