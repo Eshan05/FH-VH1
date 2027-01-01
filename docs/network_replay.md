@@ -10,13 +10,13 @@ L1/L2 implementation nor the L3/L4 analysis runs inside the viewer.
 From the project root use the project Python environment (3.12), OpenCV,
 NumPy, pandas and FFmpeg with libx264 on PATH. No detector or GPU is needed
 to render a saved run. The packaged source includes the compiled JavaScript.
-Use an unused destination. On the project machine the existing continuous
-run and local interpreter work with:
+Use an unused destination. For the shared demo from the methods guide,
+activate the project environment and run:
 
 ~~~powershell
-$root = "artifacts/intersection-full"
-$py = "artifacts/pybench/env-3.12/Scripts/python.exe"
-rtk proxy $py -m video_intelligence.l4_dashboard "$root/analysis" --video artifacts/originals/Intersection_Merged.MP4 --output-dir "$root/review"
+$root = "artifacts/shared-demo"
+$py = "python"
+& $py -m video_intelligence.l4_dashboard "$root/analysis" --video artifacts/originals/Intersection_Merged.MP4 --output-dir "$root/review"
 ~~~
 
 Open **review/index.html** in an H.264-capable desktop browser. Keep the folder
@@ -32,7 +32,7 @@ SHA-256. For the equivalent view without native colour crops, use the saved
 full-run clean JPEGs and their index instead:
 
 ~~~powershell
-rtk proxy $py -m video_intelligence.l4_dashboard "$root/analysis" --frames "$root/dashboard/assets/frames" --frame-hashes "$root/screens/source-frames.json" --output-dir "$root/cached-review"
+& $py -m video_intelligence.l4_dashboard "$root/analysis" --frames "$root/dashboard/assets/frames" --frame-hashes "$root/screens/source-frames.json" --output-dir "$root/cached-review"
 ~~~
 
 The cache must cover **every** sampled source frame at the expected size.
@@ -104,10 +104,10 @@ After changing the TypeScript, compile all four classic scripts with
 TypeScript 7 and rebuild the folder. For example:
 
 ~~~powershell
-rtk proxy pnpm dlx typescript@7 -p dashboard/l4
-rtk proxy $py -m unittest discover -s tests -p "test_level*.py"
-rtk proxy node scripts/check_network_dashboard.mjs "$root/review" <playwright-core-directory> "$root/review-check" --all
-rtk proxy node scripts/record_network_dashboard.mjs "$root/review" <playwright-core-directory> "$root/review-tour.mp4"
+pnpm dlx typescript@7 -p dashboard/l4
+& $py -m unittest discover -s tests -p "test_level*.py"
+node scripts/check_network_dashboard.mjs "$root/review" <playwright-core-directory> "$root/review-check" --all
+node scripts/record_network_dashboard.mjs "$root/review" <playwright-core-directory> "$root/review-tour.mp4"
 ~~~
 
 Use a locally available Playwright Core directory and Chrome. The browser

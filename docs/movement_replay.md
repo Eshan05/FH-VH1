@@ -16,11 +16,11 @@ $srt = "artifacts/l3/verified/intersection.srt"
 $capture = "artifacts/tricycle-study/confirmed/275/capture.npz"
 $video = "artifacts/originals/Intersection_Merged.MP4"
 $run = "artifacts/movement-review"
-rtk proxy python -m video_intelligence.pipeline --capture $capture --telemetry $srt --output-dir $run
+python -m video_intelligence.pipeline --capture $capture --telemetry $srt --output-dir $run
 $method = (Get-Content "$run/run.json" -Raw | ConvertFrom-Json).movement_method
-rtk proxy python -m video_intelligence.l3 $video "$run/kinematics.csv" --method $method --width 1280 --output "$run/media/raw.mp4"
-rtk proxy ffmpeg -v error -n -i "$run/media/raw.mp4" -an -c:v libx264 -preset veryfast -crf 16 -g 5 -pix_fmt yuv420p -movflags +faststart "$run/media/pulse.mp4"
-rtk proxy python -m video_intelligence.l3_dashboard --analysis "$run/l3/l3_analysis.json" "$run/media/reference.jpg" --video "$run/media/pulse.mp4" --source-video $video --output-dir "$run/dashboard"
+python -m video_intelligence.l3 $video "$run/kinematics.csv" --method $method --width 1280 --output "$run/media/raw.mp4"
+ffmpeg -v error -n -i "$run/media/raw.mp4" -an -c:v libx264 -preset veryfast -crf 16 -g 5 -pix_fmt yuv420p -movflags +faststart "$run/media/pulse.mp4"
+python -m video_intelligence.l3_dashboard --analysis "$run/l3/l3_analysis.json" "$run/media/reference.jpg" --video "$run/media/pulse.mp4" --source-video $video --output-dir "$run/dashboard"
 ```
 
 Open `dashboard/index.html` directly. Use the shared **l3/** handoff, not
@@ -44,9 +44,9 @@ kinematics and ledgers. Use the same profile for analysis and rendering.
   supply per-observation evidence. Standalone L3 has no queue result.
 
 The static template includes built JavaScript. After editing TypeScript run
-`rtk proxy pnpm dlx typescript@7 -p dashboard/l3` and rebuild the dashboard.
+`pnpm dlx typescript@7 -p dashboard/l3` and rebuild the dashboard.
 Optional headless browser check (Node, Chrome and Playwright Core):
-`rtk proxy node scripts/check_level_dashboard.mjs "$run/dashboard" <playwright-core-directory> "$run/screens"`.
+`node scripts/check_level_dashboard.mjs "$run/dashboard" <playwright-core-directory> "$run/screens"`.
 No server or account is needed. Keep dashboards containing footage private.
 
 ## Queue evidence
@@ -84,8 +84,8 @@ inputs, TrackEval 1.3.0 and license, SRT and six capture files. Add
 The manifest hashes each file. Do not distribute private archives.
 
 ```powershell
-rtk proxy python -m scripts.package_levels artifacts/shared-private.zip --shared-replay
-rtk proxy python -m zipfile -e artifacts/shared-private.zip artifacts/shared-check
+python -m scripts.package_levels artifacts/shared-private.zip --shared-replay
+python -m zipfile -e artifacts/shared-private.zip artifacts/shared-check
 ```
 
 From the **extracted root**, in the same Python environment:
@@ -95,15 +95,15 @@ $srt = "artifacts/l3/verified/intersection.srt"
 $a = ".experiments/spatial-grounding/accuracy"
 $base = "artifacts/tracking-parity/integrated"
 $t = "artifacts/tricycle-study"
-rtk proxy python -B -E -s "$a/shared_tracking.py" --telemetry $srt --output-dir "$base/labelled"
-rtk proxy python -B -E -s "$a/rickshaw_study.py" --fresh "$t/fresh-control/capture.npz" --mixed "$t/mixed-control/capture.npz" --telemetry $srt --output-dir scored
+python -B -E -s "$a/shared_tracking.py" --telemetry $srt --output-dir "$base/labelled"
+python -B -E -s "$a/rickshaw_study.py" --fresh "$t/fresh-control/capture.npz" --mixed "$t/mixed-control/capture.npz" --telemetry $srt --output-dir scored
 foreach ($w in "review-5490","review-9672","queue-east") {
-  rtk proxy python -B -E -s -m video_intelligence.pipeline --capture "$base/$w/capture.npz" --telemetry $srt --output-dir "queues/$w"
+  python -B -E -s -m video_intelligence.pipeline --capture "$base/$w/capture.npz" --telemetry $srt --output-dir "queues/$w"
 }
-rtk proxy python -B -E -s -m scripts.visual_queue_check queues/review-5490/kinematics.csv --window queues/review-9672/kinematics.csv --window queues/queue-east/kinematics.csv --output-dir queues/result
-rtk proxy python -B -E -s -m scripts.check_level_replay scored
-rtk proxy python -B -E -s -m scripts.check_level_replay queues
-rtk proxy python -B -E -s -m unittest discover -s tests -p "test_level*.py"
+python -B -E -s -m scripts.visual_queue_check queues/review-5490/kinematics.csv --window queues/review-9672/kinematics.csv --window queues/queue-east/kinematics.csv --output-dir queues/result
+python -B -E -s -m scripts.check_level_replay scored
+python -B -E -s -m scripts.check_level_replay queues
+python -B -E -s -m unittest discover -s tests -p "test_level*.py"
 ```
 
 The first runner checks native ID and centre parity. The second rebuilds

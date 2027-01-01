@@ -17,20 +17,20 @@ Use the original recording with its untrimmed DJI SRT, the ROI file, and
 the trusted local EDNet-M 1280 FP32 engine and TensorRT runtime described
 below. The SRT must include the camera reference even for a short window.
 If needed, extract the subtitle stream once with
-`rtk proxy ffmpeg -n -i artifacts/originals/Intersection_Merged.MP4 -map 0:s:0 -c:s srt artifacts/intersection.srt`
+`ffmpeg -n -i artifacts/originals/Intersection_Merged.MP4 -map 0:s:0 -c:s srt artifacts/intersection.srt`
 and set `$srt` to that file. The video command requires an explicit sample
 count; 36 samples here span 7 seconds from first to last observation.
 
 ```powershell
-$srt = "artifacts/l3/verified/intersection.srt"
+$srt = "artifacts/intersection.srt"
 $video = "artifacts/originals/Intersection_Merged.MP4"
-rtk proxy python -m video_intelligence.pipeline --video $video --start-frame 10800 --samples 36 --telemetry $srt --output-dir artifacts/shared-demo
+python -m video_intelligence.pipeline --video $video --start-frame 10800 --samples 36 --telemetry $srt --output-dir artifacts/shared-demo
 $cache = "artifacts/shared-demo/capture.npz"
-rtk proxy python -m video_intelligence.pipeline --capture $cache --telemetry $srt --tracking linked --vehicle-labels tracker --output-dir artifacts/shared-control
-rtk proxy python -m video_intelligence.pipeline --capture $cache --telemetry $srt --movement-method median --queue-method arrival --output-dir artifacts/shared-alternate
+python -m video_intelligence.pipeline --capture $cache --telemetry $srt --tracking linked --vehicle-labels tracker --output-dir artifacts/shared-control
+python -m video_intelligence.pipeline --capture $cache --telemetry $srt --movement-method median --queue-method arrival --output-dir artifacts/shared-alternate
 $k = "artifacts/shared-demo/kinematics.csv"
-rtk proxy python -m scripts.compare_levels l3 $k --output-dir artifacts/shared-od
-rtk proxy python -m scripts.compare_levels l4 $k --output-dir artifacts/shared-queues
+python -m scripts.compare_levels l3 $k --output-dir artifacts/shared-od
+python -m scripts.compare_levels l4 $k --output-dir artifacts/shared-queues
 ```
 
 Association, display, movement and queue methods are independently selectable.
@@ -101,11 +101,11 @@ registered baseline. They are not additional stages of the shared run.
 ```powershell
 $k = "artifacts/l3/verified/pulse120/kinematics.csv"
 $t = ".experiments/spatial-grounding/transfer-oblique/junction_full.jsonl"
-rtk proxy python -m video_intelligence.l3 artifacts/originals/Intersection_Merged.MP4 $k --method endpoint --output artifacts/demo3/raw.mp4
-rtk proxy python -m video_intelligence.l3_dashboard --analysis artifacts/demo3/l3_analysis.json artifacts/demo3/reference.jpg --output-dir artifacts/demo3/dashboard
-rtk proxy python -m video_intelligence.l4 $t --method continuity --output-dir artifacts/demo4
-rtk proxy python -m scripts.compare_levels l3 $k --methods endpoint median --output-dir artifacts/compare3
-rtk proxy python -m scripts.compare_levels l4 $t --methods arrival continuity --output-dir artifacts/compare4
+python -m video_intelligence.l3 artifacts/originals/Intersection_Merged.MP4 $k --method endpoint --output artifacts/demo3/raw.mp4
+python -m video_intelligence.l3_dashboard --analysis artifacts/demo3/l3_analysis.json artifacts/demo3/reference.jpg --output-dir artifacts/demo3/dashboard
+python -m video_intelligence.l4 $t --method continuity --output-dir artifacts/demo4
+python -m scripts.compare_levels l3 $k --methods endpoint median --output-dir artifacts/compare3
+python -m scripts.compare_levels l4 $t --methods arrival continuity --output-dir artifacts/compare4
 ```
 
 Omit --methods for all registered methods. Without --labels, the counts
@@ -172,10 +172,10 @@ uses this snapshot, not a fresh SRT fit. No experimental imports are required.
 
 ```powershell
 $registered = "artifacts/l3/verified/pulse330/kinematics.csv"
-rtk proxy python -m video_intelligence.l3 $registered --output-dir artifacts/stats3
-rtk proxy python -m video_intelligence.l4 $registered --output-dir artifacts/map4
-rtk proxy python -m scripts.compare_levels l4 $registered --output-dir artifacts/compare4
-rtk proxy python -m scripts.package_levels artifacts/levels.zip
+python -m video_intelligence.l3 $registered --output-dir artifacts/stats3
+python -m video_intelligence.l4 $registered --output-dir artifacts/map4
+python -m scripts.compare_levels l4 $registered --output-dir artifacts/compare4
+python -m scripts.package_levels artifacts/levels.zip
 ```
 
 L3 writes event and frame CSVs, a summary and l3_analysis.json without video decoding. This
@@ -214,12 +214,12 @@ or derived data without permission. Extract into an empty directory, then run
 the remaining commands there in the project environment.
 
 ```powershell
-rtk proxy python -m scripts.package_levels levels.zip --replay
-rtk proxy python -m unittest discover -s tests -p "test_level*.py"
+python -m scripts.package_levels levels.zip --replay
+python -m unittest discover -s tests -p "test_level*.py"
 $t = ".experiments/spatial-grounding/transfer-oblique/junction_full.jsonl"
-rtk proxy python -m scripts.compare_levels l4 $t --labels configs/l4_boundary.json --output-dir scored
-rtk proxy python -m video_intelligence.l4 $t --output-dir map
-rtk proxy python -m video_intelligence.l3 artifacts/l3/verified/pulse120/kinematics.csv --output-dir stats
+python -m scripts.compare_levels l4 $t --labels configs/l4_boundary.json --output-dir scored
+python -m video_intelligence.l4 $t --output-dir map
+python -m video_intelligence.l3 artifacts/l3/verified/pulse120/kinematics.csv --output-dir stats
 ```
 
 The archive manifest hashes each input. Comparison run.json binds the source,
@@ -242,10 +242,10 @@ and TensorRT cu12 11.5.0.63. From an extracted root:
 
 ```powershell
 $root = Read-Host "Path to the FH-VH1 checkout containing the private video and runtime"
-rtk proxy python -m scripts.raw_intersection --video "$root/artifacts/originals/Intersection_Merged.MP4" --runtime "$root/.experiments/ednet-tensorrt-cpp/python-packages" --output-dir gpu
-rtk proxy python -m video_intelligence.l4 gpu/junction_full.jsonl --output-dir map
-rtk proxy python -m scripts.visual_queue_check gpu/junction_full.jsonl --images .experiments/spatial-grounding/transfer-oblique/junction --output-dir review
-rtk proxy python -m scripts.compare_levels l3 artifacts/l3/verified/pulse120/kinematics.csv --labels configs/l3_visual_review.json --output-dir od
+python -m scripts.raw_intersection --video "$root/artifacts/originals/Intersection_Merged.MP4" --runtime "$root/.experiments/ednet-tensorrt-cpp/python-packages" --output-dir gpu
+python -m video_intelligence.l4 gpu/junction_full.jsonl --output-dir map
+python -m scripts.visual_queue_check gpu/junction_full.jsonl --images .experiments/spatial-grounding/transfer-oblique/junction --output-dir review
+python -m scripts.compare_levels l3 artifacts/l3/verified/pulse120/kinematics.csv --labels configs/l3_visual_review.json --output-dir od
 ```
 
 Compare raw.json video, engine and tracks hashes with configs/raw_intersection.json.
